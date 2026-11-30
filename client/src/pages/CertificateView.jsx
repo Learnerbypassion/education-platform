@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { getCertificate } from '../api/certificateApi';
 import Loader from '../components/common/Loader';
 import toast from 'react-hot-toast';
-import { HiOutlineDownload, HiOutlineShieldCheck, HiOutlineShare } from 'react-icons/hi';
+import { Download as HiOutlineDownload, ShieldCheck as HiOutlineShieldCheck, Share2 as HiOutlineShare } from 'lucide-react';
 import { formatDate, getMediaUrl } from '../utils/helpers';
 import './CertificateView.css';
 
@@ -145,7 +145,7 @@ const CertificateView = () => {
 
               {/* Certificate Verification Ledger Bar */}
               <div className="cert-ledger-bar">
-                <span className="cert-id-label">Verification ID: <strong className="font-mono text-indigo-900">{cert.certificateId}</strong></span>
+                <span className="cert-id-label">Verification ID: <strong className="font-mono text-slate-900">{cert.certificateId}</strong></span>
                 <span className="cert-ledger-badge">✓ Authenticated on EduPlatform Registry</span>
               </div>
 

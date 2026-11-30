@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { login, clearError } from '../store/slices/authSlice';
 import toast from 'react-hot-toast';
-import { HiOutlineMail, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff, HiOutlineExclamation, HiOutlineArrowRight } from 'react-icons/hi';
+import { Mail as HiOutlineMail, Lock as HiOutlineLockClosed, Eye as HiOutlineEye, EyeOff as HiOutlineEyeOff, AlertTriangle as HiOutlineExclamation, ArrowRight as HiOutlineArrowRight } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaGithub } from 'react-icons/fa';
 

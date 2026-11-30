@@ -5,20 +5,20 @@ import { togglePublish } from '../api/courseApi';
 import toast from 'react-hot-toast';
 import CustomSelect from '../components/common/CustomSelect';
 import { 
-  HiOutlineClock, 
-  HiOutlineCheckCircle, 
-  HiOutlineHashtag, 
-  HiOutlinePencil, 
-  HiOutlineTrash, 
-  HiOutlinePlus, 
-  HiOutlineBookOpen,
-  HiOutlineArrowLeft,
-  HiOutlineArrowRight,
-  HiCheck,
-  HiOutlineAcademicCap,
-  HiOutlineDocumentText,
-  HiOutlineGlobeAlt
-} from 'react-icons/hi';
+  Clock as HiOutlineClock, 
+  CheckCircle2 as HiOutlineCheckCircle, 
+  Hash as HiOutlineHashtag, 
+  Pencil as HiOutlinePencil, 
+  Trash2 as HiOutlineTrash, 
+  Plus as HiOutlinePlus, 
+  BookOpen as HiOutlineBookOpen, 
+  ArrowLeft as HiOutlineArrowLeft, 
+  ArrowRight as HiOutlineArrowRight, 
+  Check as HiCheck, 
+  GraduationCap as HiOutlineAcademicCap, 
+  FileText as HiOutlineDocumentText, 
+  Globe as HiOutlineGlobeAlt
+} from 'lucide-react';
 import './ExamCreate.css';
 
 const ExamCreate = () => {
@@ -202,11 +202,11 @@ const ExamCreate = () => {
       <div className="create-exam-header-banner">
         <div>
           <div className="flex items-center gap-2 text-xs font-extrabold text-slate-400 mb-1">
-            <button type="button" onClick={() => navigate(-1)} className="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1 transition-colors">
+            <button type="button" onClick={() => navigate(-1)} className="hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition-colors">
               <HiOutlineArrowLeft size={14} /> Back to Course Studio
             </button>
             <span>/</span>
-            <span className="text-indigo-600 dark:text-indigo-400">Exam Builder</span>
+            <span className="text-slate-900 dark:text-white">Exam Builder</span>
           </div>
           <h2 className="text-2xl font-black text-slate-900 dark:text-white font-heading tracking-tight flex items-center gap-2">
             Assessment Creation Studio
@@ -241,7 +241,7 @@ const ExamCreate = () => {
         {/* Left Column: Exam Configuration Form */}
         <form onSubmit={handleSubmitExam} className="create-exam-form" id="exam-create-form">
           <div className="pb-3 border-b border-slate-200 dark:border-slate-800">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-500/20 inline-flex items-center gap-1">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1">
               <HiOutlineBookOpen size={12} /> Parameters
             </span>
             <h3 className="text-lg font-extrabold text-slate-900 dark:text-white font-heading mt-1">
@@ -256,7 +256,7 @@ const ExamCreate = () => {
             <input 
               id="exam-title" 
               type="text" 
-              className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all" 
+              className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-sm focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all" 
               placeholder="e.g. Mid-Term DevOps Quiz & Docker Assessment" 
               value={form.title} 
               onChange={(e) => setForm({ ...form, title: e.target.value })} 
@@ -268,12 +268,12 @@ const ExamCreate = () => {
             {/* Duration Input with Stepper */}
             <div className="space-y-2">
               <label htmlFor="exam-dur" className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
-                <HiOutlineClock className="text-purple-500" size={15} /> Duration (min)
+                <HiOutlineClock className="text-slate-700 dark:text-slate-300" size={15} /> Duration (min)
               </label>
-              <div className="flex items-center overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all shadow-sm">
+              <div className="flex items-center overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 focus-within:border-slate-900 dark:focus-within:border-white transition-all shadow-sm">
                 <button
                   type="button"
-                  className="w-10 py-3 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-200/60 dark:hover:bg-white/5 font-extrabold text-base transition-all cursor-pointer select-none border-r border-slate-200 dark:border-slate-800 flex items-center justify-center"
+                  className="w-10 py-3 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-extrabold text-base transition-all cursor-pointer select-none border-r border-slate-200 dark:border-slate-800 flex items-center justify-center"
                   onClick={() => setForm({ ...form, duration: Math.max(5, (form.duration || 0) - 5) })}
                 >
                   -
@@ -289,7 +289,7 @@ const ExamCreate = () => {
                 />
                 <button
                   type="button"
-                  className="w-10 py-3 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-200/60 dark:hover:bg-white/5 font-extrabold text-base transition-all cursor-pointer select-none border-l border-slate-200 dark:border-slate-800 flex items-center justify-center"
+                  className="w-10 py-3 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-extrabold text-base transition-all cursor-pointer select-none border-l border-slate-200 dark:border-slate-800 flex items-center justify-center"
                   onClick={() => setForm({ ...form, duration: (form.duration || 0) + 5 })}
                 >
                   +
@@ -302,8 +302,8 @@ const ExamCreate = () => {
                     type="button"
                     className={`px-3 py-1 rounded-xl text-xs font-extrabold transition-all duration-200 cursor-pointer ${
                       form.duration === mins
-                        ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-500/20 ring-2 ring-purple-500/30'
-                        : 'bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-300 hover:bg-purple-50 hover:text-purple-600 dark:hover:bg-purple-500/10 border border-slate-200/80 dark:border-white/5'
+                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
+                        : 'bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-300 hover:bg-slate-200 hover:text-slate-900 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/5'
                     }`}
                     onClick={() => setForm({ ...form, duration: mins })}
                   >
@@ -318,7 +318,7 @@ const ExamCreate = () => {
               <label htmlFor="exam-pass" className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                 <HiOutlineCheckCircle className="text-emerald-500" size={15} /> Pass Marks
               </label>
-              <div className="flex items-center overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all shadow-sm">
+              <div className="flex items-center overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 focus-within:border-slate-900 dark:focus-within:border-white transition-all shadow-sm">
                 <button
                   type="button"
                   className="w-10 py-3 text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-200/60 dark:hover:bg-white/5 font-extrabold text-base transition-all cursor-pointer select-none border-r border-slate-200 dark:border-slate-800 flex items-center justify-center"
@@ -350,7 +350,7 @@ const ExamCreate = () => {
               <label htmlFor="exam-total" className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                 <HiOutlineHashtag className="text-pink-500" size={15} /> Total Marks
               </label>
-              <div className="flex items-center overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all shadow-sm">
+              <div className="flex items-center overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 focus-within:border-slate-900 dark:focus-within:border-white transition-all shadow-sm">
                 <button
                   type="button"
                   className="w-10 py-3 text-slate-500 hover:text-pink-600 dark:hover:text-pink-400 hover:bg-slate-200/60 dark:hover:bg-white/5 font-extrabold text-base transition-all cursor-pointer select-none border-r border-slate-200 dark:border-slate-800 flex items-center justify-center"
@@ -399,7 +399,7 @@ const ExamCreate = () => {
         <div className="create-exam-question-builder">
           <div className="pb-3 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2.5 py-0.5 rounded-full border border-purple-200 dark:border-purple-500/20 inline-flex items-center gap-1">
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1">
                 <HiOutlineDocumentText size={12} /> Question Builder
               </span>
               <h3 className="text-lg font-extrabold text-slate-900 dark:text-white font-heading mt-1">
@@ -443,7 +443,7 @@ const ExamCreate = () => {
               <input 
                 id="q-text" 
                 type="text" 
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all" 
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-sm focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all" 
                 placeholder="e.g. Which Docker command builds an image from a Dockerfile?" 
                 value={newQ.text} 
                 onChange={(e) => setNewQ({ ...newQ, text: e.target.value })} 
@@ -461,7 +461,7 @@ const ExamCreate = () => {
                     <span className="option-letter-badge">{String.fromCharCode(65 + idx)}</span>
                     <input 
                       type="text" 
-                      className="flex-1 px-4 py-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all" 
+                      className="flex-1 px-4 py-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-sm focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all" 
                       placeholder={`Option ${String.fromCharCode(65 + idx)}...`} 
                       value={opt.text} 
                       onChange={(e) => handleOptionChange(idx, 'text', e.target.value)} 
@@ -494,7 +494,7 @@ const ExamCreate = () => {
                 
                 <button 
                   type="button" 
-                  className="px-4 py-2 bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400 rounded-xl text-xs font-extrabold hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition-all flex items-center gap-1.5 self-start mt-1" 
+                  className="px-4 py-2 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 rounded-xl text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center gap-1.5 self-start mt-1" 
                   onClick={handleAddOption}
                 >
                   <HiOutlinePlus size={14} /> Add Option
@@ -529,7 +529,7 @@ const ExamCreate = () => {
                 <input 
                   id="fib-answer" 
                   type="text" 
-                  className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all" 
+                  className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-sm focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all" 
                   placeholder="Exact answer string (case insensitive)..." 
                   value={newQ.correctAnswer} 
                   onChange={(e) => setNewQ({ ...newQ, correctAnswer: e.target.value })} 
@@ -540,7 +540,7 @@ const ExamCreate = () => {
 
             <button 
               type="submit" 
-              className="w-full py-3.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-extrabold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-1.5 mt-4"
+              className="w-full py-3.5 px-5 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-2xl font-extrabold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-1.5 mt-4"
             >
               <HiOutlinePlus size={16} />
               {editingIndex !== null ? 'Save Question Edits' : 'Add Question to Layout Outline'}
@@ -564,8 +564,8 @@ const ExamCreate = () => {
                 {questions.map((q, idx) => (
                   <div key={idx} className="added-question-card">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-indigo-500/10 flex items-center justify-center font-bold text-[11px]">
+                      <span className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span className="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-[11px]">
                           #{idx + 1}
                         </span>
                         <span className="uppercase text-[10px] tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-extrabold">
@@ -577,7 +577,7 @@ const ExamCreate = () => {
                       <div className="flex items-center gap-2">
                         <button 
                           type="button" 
-                          className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-400 dark:hover:bg-indigo-500/20 text-xs font-extrabold flex items-center gap-1 transition-all" 
+                          className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold flex items-center gap-1 transition-all" 
                           onClick={() => handleEditQuestion(idx)}
                         >
                           <HiOutlinePencil size={13} /> Edit

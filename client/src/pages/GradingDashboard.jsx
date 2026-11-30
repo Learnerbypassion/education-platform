@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getSubmissions, gradeSubmission, getAssignment } from '../api/assignmentApi';
 import Loader from '../components/common/Loader';
 import toast from 'react-hot-toast';
-import { HiOutlineCheck, HiOutlineX, HiOutlineDownload, HiOutlineExternalLink } from 'react-icons/hi';
+import { Check as HiOutlineCheck, X as HiOutlineX, Download as HiOutlineDownload, ExternalLink as HiOutlineExternalLink } from 'lucide-react';
 import './AdminPanel.css'; // Reuse table/panel styling
 
 const GradingDashboard = () => {

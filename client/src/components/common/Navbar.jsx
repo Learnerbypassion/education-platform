@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux';
 import { useAuth } from '../../hooks/useAuth';
 import { logout } from '../../store/slices/authSlice';
 import { toggleSidebar } from '../../store/slices/uiSlice';
-import { HiOutlineMenu, HiOutlineBell, HiOutlineSearch, HiMoon, HiSun } from 'react-icons/hi';
+import { Menu as HiOutlineMenu, Bell as HiOutlineBell, Search as HiOutlineSearch, Moon as HiMoon, Sun as HiSun } from 'lucide-react';
 import { getInitials, getMediaUrl } from '../../utils/helpers';
 import { useTheme } from '../../context/ThemeContext';
 import BrandLogo from './BrandLogo';

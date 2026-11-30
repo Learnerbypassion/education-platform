@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
-import {
-  HiOutlineDocumentText,
-  HiOutlineAcademicCap,
-  HiOutlineShieldCheck,
-  HiOutlineScale,
-  HiOutlineBadgeCheck,
-  HiOutlineUserCircle,
-  HiOutlineExclamationCircle,
-  HiOutlineMail,
-  HiOutlineCheckCircle,
-  HiOutlineArrowLeft
-} from 'react-icons/hi';
+import { 
+  FileText as HiOutlineDocumentText, 
+  GraduationCap as HiOutlineAcademicCap, 
+  ShieldCheck as HiOutlineShieldCheck, 
+  Scale as HiOutlineScale, 
+  BadgeCheck as HiOutlineBadgeCheck, 
+  UserCircle as HiOutlineUserCircle, 
+  AlertCircle as HiOutlineExclamationCircle, 
+  Mail as HiOutlineMail, 
+  CheckCircle2 as HiOutlineCheckCircle, 
+  ArrowLeft as HiOutlineArrowLeft
+} from 'lucide-react';
 
 const TermsOfService = () => {
   const lastUpdated = "September 3, 2026";

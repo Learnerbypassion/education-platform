@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchCourses } from '../store/slices/courseSlice';
 import CourseCard from '../components/course/CourseCard';
-import Loader from '../components/common/Loader';
 import CustomSelect from '../components/common/CustomSelect';
 import { CATEGORIES, DIFFICULTIES } from '../utils/constants';
-import { HiOutlineSearch, HiOutlineAdjustments, HiOutlineTag, HiOutlineAcademicCap } from 'react-icons/hi';
+import { Search as HiOutlineSearch, SlidersHorizontal as HiOutlineAdjustments, Tag as HiOutlineTag, GraduationCap as HiOutlineAcademicCap } from 'lucide-react';
 import { useDebounce } from '../hooks/useDebounce';
 import './CourseExplore.css';
 
@@ -24,7 +23,7 @@ const CourseExplore = () => {
   }, [dispatch, debouncedSearch, category, difficulty, page]);
 
   return (
-    <div className="min-h-screen bg-transparent text-slate-900 dark:text-white px-4 py-8 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div className="course-explore-page min-h-screen bg-transparent text-slate-900 dark:text-white px-4 py-8 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div className="space-y-8">
         
         {/* Editorial Header */}
@@ -80,7 +79,22 @@ const CourseExplore = () => {
         </div>
 
         {loading ? (
-          <div className="py-20 flex justify-center"><Loader text="Loading catalog..." /></div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading courses">
+            {Array.from({ length: 6 }, (_, idx) => (
+              <div key={idx} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131c] overflow-hidden p-4 space-y-4">
+                <div className="skeleton h-40 w-full rounded-lg" />
+                <div className="space-y-2.5">
+                  <div className="skeleton h-4 w-24 rounded" />
+                  <div className="skeleton h-5 w-3/4 rounded" />
+                  <div className="skeleton h-4 w-full rounded" />
+                </div>
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <div className="skeleton h-6 w-28 rounded-full" />
+                  <div className="skeleton h-4 w-20 rounded" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : courses.length === 0 ? (
           <div className="empty-state-card py-16">
             <div className="empty-state-icon-box">

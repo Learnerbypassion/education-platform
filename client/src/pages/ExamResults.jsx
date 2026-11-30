@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getExamResults } from '../api/examApi';
 import Loader from '../components/common/Loader';
-import {
-  HiOutlineArrowLeft,
-  HiOutlineClock,
-  HiOutlineRefresh,
-  HiOutlineCheckCircle,
-  HiOutlineXCircle,
-} from 'react-icons/hi';
+import { 
+  ArrowLeft as HiOutlineArrowLeft, 
+  Clock as HiOutlineClock, 
+  RefreshCw as HiOutlineRefresh, 
+  CheckCircle2 as HiOutlineCheckCircle, 
+  XCircle as HiOutlineXCircle,
+  AlertTriangle
+} from 'lucide-react';
 
 const formatDuration = (seconds) => {
   const s = Math.max(0, Math.round(Number(seconds) || 0));
@@ -68,13 +69,15 @@ const ExamResults = () => {
   if (error || !data?.exam) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/10 text-3xl">⚠️</div>
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-500">
+          <AlertTriangle size={28} />
+        </div>
         <h1 className="font-heading text-2xl font-black text-slate-900 dark:text-white">Results unavailable</h1>
         <p className="mt-2 text-sm font-medium text-slate-500 dark:text-slate-400">{error || 'This exam could not be found.'}</p>
         <button
           id="exam-results-back-btn"
           onClick={() => navigate('/dashboard')}
-          className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-indigo-700"
+          className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
         >
           <HiOutlineArrowLeft /> Back to Dashboard
         </button>
@@ -94,15 +97,14 @@ const ExamResults = () => {
       <Link
         to={courseId ? `/courses/${courseId}/learn` : '/dashboard'}
         id="exam-results-course-link"
-        className="mb-6 inline-flex items-center gap-2 text-xs font-bold text-slate-500 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+        className="mb-6 inline-flex items-center gap-2 text-xs font-semibold text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
       >
         <HiOutlineArrowLeft /> Back to course
       </Link>
 
       {/* Header */}
-      <header className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-xl backdrop-blur dark:border-white/10 dark:bg-white/[0.03] sm:p-8">
-        <div className={`pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full blur-3xl ${hasPassed ? 'bg-emerald-500/15' : 'bg-indigo-500/15'}`} />
-        <span className="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Exam Results</span>
+      <header className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#11131c] sm:p-8">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Exam Results</span>
         <h1 className="mt-1 font-heading text-3xl font-black tracking-tight text-slate-900 dark:text-white">{exam.title}</h1>
         <p className="mt-2 text-sm font-medium text-slate-500 dark:text-slate-400">
           Passing score {exam.passingMarks} / {exam.totalMarks} • Duration {exam.duration} min
@@ -143,7 +145,7 @@ const ExamResults = () => {
             <Link
               to={`/exams/${exam._id}/take`}
               id="exam-results-retake-btn"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:from-indigo-700 hover:to-purple-700 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
             >
               <HiOutlineRefresh /> {submissions.length > 0 ? `Retake exam (${attemptsLeft} left)` : 'Start exam'}
             </Link>

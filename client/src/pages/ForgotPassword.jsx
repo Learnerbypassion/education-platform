@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { forgotPassword } from '../api/authApi';
 import toast from 'react-hot-toast';
-import { HiOutlineMail as MailIcon } from 'react-icons/hi';
+import { Mail as MailIcon } from 'lucide-react';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');

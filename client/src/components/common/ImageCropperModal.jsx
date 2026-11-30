@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { 
-  HiOutlineX, 
-  HiOutlineCheck, 
-  HiOutlineZoomIn, 
-  HiOutlineZoomOut, 
-  HiOutlineRefresh 
-} from 'react-icons/hi';
+  X as HiOutlineX, 
+  Check as HiOutlineCheck, 
+  ZoomIn as HiOutlineZoomIn, 
+  ZoomOut as HiOutlineZoomOut, 
+  RefreshCw as HiOutlineRefresh
+} from 'lucide-react';
 import './ImageCropperModal.css';
 
 const CROP_SIZE = 240; // Diameter of crop circle in px

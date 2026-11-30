@@ -6,24 +6,24 @@ import toast from 'react-hot-toast';
 import CustomSelect from '../components/common/CustomSelect';
 import { CATEGORIES, DIFFICULTIES, STRUCTURE_TYPES } from '../utils/constants';
 import { 
-  HiOutlineCloudUpload, 
-  HiOutlineCurrencyDollar, 
-  HiOutlineClock, 
-  HiOutlineSparkles, 
-  HiOutlineBookOpen, 
-  HiOutlineAcademicCap, 
-  HiOutlineTag,
-  HiOutlinePhotograph,
-  HiOutlineCheckCircle,
-  HiOutlineTrash,
-  HiOutlinePlus,
-  HiOutlineDocumentText,
-  HiOutlinePlay,
-  HiOutlineArrowLeft,
-  HiOutlineGlobeAlt,
-  HiOutlineEyeOff,
-  HiOutlineArrowRight
-} from 'react-icons/hi';
+  Upload as HiOutlineCloudUpload, 
+  DollarSign as HiOutlineCurrencyDollar, 
+  Clock as HiOutlineClock, 
+  Sparkles as HiOutlineSparkles, 
+  BookOpen as HiOutlineBookOpen, 
+  GraduationCap as HiOutlineAcademicCap, 
+  Tag as HiOutlineTag, 
+  Image as HiOutlinePhotograph, 
+  CheckCircle2 as HiOutlineCheckCircle, 
+  Trash2 as HiOutlineTrash, 
+  Plus as HiOutlinePlus, 
+  FileText as HiOutlineDocumentText, 
+  Play as HiOutlinePlay, 
+  ArrowLeft as HiOutlineArrowLeft, 
+  Globe as HiOutlineGlobeAlt, 
+  EyeOff as HiOutlineEyeOff, 
+  ArrowRight as HiOutlineArrowRight
+} from 'lucide-react';
 import './CourseCreate.css';
 
 const CourseCreate = () => {
@@ -257,11 +257,11 @@ const CourseCreate = () => {
       <div className="create-course-header-banner">
         <div className="space-y-1">
           <div className="flex items-center gap-3">
-            <Link to="/dashboard" className="text-xs font-bold text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1 transition-colors">
+            <Link to="/dashboard" className="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition-colors">
               <HiOutlineArrowLeft size={14} /> Back to Dashboard
             </Link>
             <span className="text-slate-300 dark:text-slate-700">•</span>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-3 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-500/20 inline-flex items-center gap-1.5">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-3 py-0.5 rounded-full border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1.5">
               <HiOutlineSparkles size={13} /> Instructor Studio
             </span>
           </div>
@@ -373,7 +373,7 @@ const CourseCreate = () => {
               <input 
                 id="course-title" 
                 type="text" 
-                className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-base focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all" 
+                className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-base focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all" 
                 placeholder="e.g. Master Full-Stack Web Development with React & Node" 
                 value={form.title} 
                 onChange={(e) => setForm({ ...form, title: e.target.value })} 
@@ -389,7 +389,7 @@ const CourseCreate = () => {
               <input 
                 id="course-short-desc" 
                 type="text" 
-                className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-medium text-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all" 
+                className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-medium text-sm focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all" 
                 placeholder="Brief high-level pitch of what students will learn..." 
                 value={form.shortDescription} 
                 onChange={(e) => setForm({ ...form, shortDescription: e.target.value })} 
@@ -414,7 +414,7 @@ const CourseCreate = () => {
               </div>
               <textarea 
                 id="course-description" 
-                className="w-full p-4 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-medium text-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all textarea-large" 
+                className="w-full p-4 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-medium text-sm focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all textarea-large" 
                 placeholder="Write comprehensive course overview, learning outcomes, and requirements..." 
                 value={form.description} 
                 onChange={(e) => setForm({ ...form, description: e.target.value })} 
@@ -426,7 +426,7 @@ const CourseCreate = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label htmlFor="course-category" className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <HiOutlineTag className="text-indigo-500" size={16} /> Category
+                  <HiOutlineTag className="text-slate-700 dark:text-slate-300" size={16} /> Category
                 </label>
                 <CustomSelect
                   id="course-category"
@@ -484,7 +484,7 @@ const CourseCreate = () => {
                     min="0" 
                     step="0.01" 
                     style={{ paddingLeft: '2.25rem' }} 
-                    className="w-full pr-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white font-semibold text-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all" 
+                    className="w-full pr-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white font-semibold text-sm focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all" 
                     value={form.price} 
                     onChange={(e) => setForm({ ...form, price: parseFloat(e.target.value) || 0 })} 
                   />
@@ -515,7 +515,7 @@ const CourseCreate = () => {
 
               <div className="space-y-2">
                 <label htmlFor="course-duration" className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <HiOutlineClock className="text-purple-500" size={16} /> Est. Duration
+                  <HiOutlineClock className="text-slate-700 dark:text-slate-300" size={16} /> Est. Duration
                 </label>
                 <div className="relative flex items-center">
                   <HiOutlineClock className="pointer-events-none absolute left-3.5 z-10 text-slate-400" size={18} />
@@ -524,7 +524,7 @@ const CourseCreate = () => {
                     type="text" 
                     style={{ paddingLeft: '2.75rem' }} 
                     placeholder="e.g. 4 weeks, 20 hrs" 
-                    className="w-full pr-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white font-semibold text-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all" 
+                    className="w-full pr-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white font-semibold text-sm focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all" 
                     value={form.estimatedDuration} 
                     onChange={(e) => setForm({ ...form, estimatedDuration: e.target.value })} 
                   />
@@ -537,8 +537,8 @@ const CourseCreate = () => {
                       type="button"
                       className={`px-2 py-1 rounded-xl text-[10px] font-extrabold transition-all duration-200 text-center truncate ${
                         form.estimatedDuration === preset
-                          ? 'bg-purple-600 text-white shadow-sm ring-2 ring-purple-500/30'
-                          : 'bg-slate-100 text-slate-600 hover:bg-purple-50 hover:text-purple-600 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-purple-500/10 dark:hover:text-purple-300 border border-slate-200/80 dark:border-white/5'
+                          ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white border border-slate-200/80 dark:border-white/5'
                       }`}
                       onClick={() => setForm({ ...form, estimatedDuration: preset })}
                     >
@@ -596,9 +596,9 @@ const CourseCreate = () => {
                 ) : (
                   <label 
                     htmlFor="course-thumbnail" 
-                    className="flex flex-col items-center justify-center p-10 border-2 border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-500 dark:hover:border-indigo-500/50 rounded-2xl cursor-pointer bg-slate-50/70 dark:bg-slate-900/40 hover:bg-indigo-50/30 dark:hover:bg-indigo-500/5 transition-all duration-300 group text-center"
+                    className="flex flex-col items-center justify-center p-10 border-2 border-dashed border-slate-300 dark:border-white/15 hover:border-slate-400 dark:hover:border-slate-600 rounded-2xl cursor-pointer bg-slate-50/70 dark:bg-slate-900/40 hover:bg-slate-100/70 dark:hover:bg-white/5 transition-all duration-300 group text-center"
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                    <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-sm">
                       <HiOutlineCloudUpload size={30} />
                     </div>
                     <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200">
@@ -653,7 +653,7 @@ const CourseCreate = () => {
           <div className="create-course-outline">
             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-500/20 inline-flex items-center gap-1">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1">
                   <HiOutlineBookOpen size={12} /> Curriculum Builder
                 </span>
                 <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-heading mt-1">
@@ -681,8 +681,8 @@ const CourseCreate = () => {
                   return (
                     <div key={weekNum} className="week-section p-5 border border-slate-200 dark:border-slate-800 rounded-3xl bg-slate-50/50 dark:bg-white/[0.01] shadow-sm">
                       <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-200 dark:border-slate-800">
-                        <span className="text-sm font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
-                          <span className="w-7 h-7 rounded-xl bg-indigo-500/10 flex items-center justify-center font-bold text-xs">
+                        <span className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                          <span className="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-xs">
                             W{weekNum}
                           </span>
                           Week {weekNum} Modules
@@ -696,13 +696,13 @@ const CourseCreate = () => {
                       <form onSubmit={(e) => handleAddModuleForWeek(e, weekNum)} className="add-module-form mb-4">
                         <input 
                           type="text" 
-                          className="flex-1 px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 shadow-sm" 
+                          className="flex-1 px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-slate-900 dark:focus:border-white shadow-sm" 
                           placeholder={`Add module to Week ${weekNum}...`} 
                           value={newModTitles[weekNum] || ''} 
                           onChange={(e) => setNewModTitles({...newModTitles, [weekNum]: e.target.value})} 
                           required 
                         />
-                        <button type="submit" className="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold rounded-2xl shadow-md hover:scale-105 active:scale-95 transition-all whitespace-nowrap flex items-center gap-1.5">
+                        <button type="submit" className="px-5 py-3 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-extrabold rounded-2xl shadow-md hover:scale-105 active:scale-95 transition-all whitespace-nowrap flex items-center gap-1.5">
                           <HiOutlinePlus size={15} /> Add Module
                         </button>
                       </form>
@@ -717,18 +717,18 @@ const CourseCreate = () => {
                             <div key={mod._id} className="outline-module-container">
                               <div className="outline-module-header">
                                 <span className="flex items-center gap-2 text-slate-900 dark:text-white font-extrabold text-sm">
-                                  <HiOutlineBookOpen className="text-indigo-500 flex-shrink-0" size={17} /> 
+                                  <HiOutlineBookOpen className="text-slate-700 dark:text-slate-300 flex-shrink-0" size={17} /> 
                                   {mod.title}
                                 </span>
                                 <div className="outline-module-actions">
                                   <button 
                                     type="button" 
-                                    className="px-3 py-1.5 text-xs font-extrabold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-400 dark:hover:bg-indigo-500/20 rounded-xl transition-all" 
+                                    className="px-3 py-1.5 text-xs font-extrabold text-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 rounded-xl transition-all" 
                                     onClick={() => setActiveModuleId(activeModuleId === mod._id ? null : mod._id)}
                                   >
                                     {activeModuleId === mod._id ? 'Cancel' : '+ Lesson'}
                                   </button>
-                                  <Link to={`/exams/${id}/create`} className="px-3 py-1.5 text-xs font-extrabold text-purple-600 bg-purple-50 hover:bg-purple-100 dark:bg-purple-500/10 dark:text-purple-400 dark:hover:bg-purple-500/20 rounded-xl transition-all">
+                                  <Link to={`/exams/${id}/create`} className="px-3 py-1.5 text-xs font-extrabold text-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 rounded-xl transition-all">
                                     + Exam
                                   </Link>
                                   <button 
@@ -749,12 +749,12 @@ const CourseCreate = () => {
                                     <div key={les._id} className="outline-lesson-item">
                                       <span className="flex items-center gap-2.5 text-slate-700 dark:text-slate-300 font-semibold text-xs">
                                         {['video', 'lecture', 'dpp-video'].includes(les.type) ? (
-                                          <HiOutlinePlay className="text-indigo-500 flex-shrink-0" size={15} />
+                                          <HiOutlinePlay className="text-slate-700 dark:text-slate-300 flex-shrink-0" size={15} />
                                         ) : (
-                                          <HiOutlineDocumentText className="text-indigo-500 flex-shrink-0" size={15} />
+                                          <HiOutlineDocumentText className="text-slate-700 dark:text-slate-300 flex-shrink-0" size={15} />
                                         )}
                                         <span>{idx + 1}. {les.title}</span>
-                                        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[9px] font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+                                        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[9px] font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">
                                           {les.type}
                                         </span>
                                       </span>
@@ -775,7 +775,7 @@ const CourseCreate = () => {
                               {activeModuleId === mod._id && (
                                 <div className="add-lesson-box">
                                   <div className="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-white/10">
-                                    <h4 className="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
+                                    <h4 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                                       <HiOutlineSparkles size={15} /> Add New Lesson to {mod.title}
                                     </h4>
                                     <button 
@@ -792,7 +792,7 @@ const CourseCreate = () => {
                                       <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300">Lesson Title</label>
                                       <input 
                                         type="text" 
-                                        className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" 
+                                        className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-slate-900 dark:focus:border-white" 
                                         placeholder="e.g. Setting Up Docker Containers"
                                         value={lessonForm.title} 
                                         onChange={(e) => setLessonForm({ ...lessonForm, title: e.target.value })} 
@@ -839,7 +839,7 @@ const CourseCreate = () => {
                                       <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300">Attachment File (PDF, DOCX, ZIP)</label>
                                       <input 
                                         type="file" 
-                                        className="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-600 dark:file:bg-indigo-950 dark:file:text-indigo-400 cursor-pointer" 
+                                        className="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-100 file:text-slate-800 dark:file:bg-slate-800 dark:file:text-slate-200 cursor-pointer" 
                                         onChange={(e) => setLessonFile(e.target.files[0])} 
                                       />
                                     </div>

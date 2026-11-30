@@ -1,42 +1,53 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import AuthLayout from './layouts/AuthLayout';
 import DashboardLayout from './layouts/DashboardLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import Loader from './components/common/Loader';
 
-// Public pages
+// Primary landing page kept eager for fastest initial LCP
 import Home from './pages/Home';
-import CourseExplore from './pages/CourseExplore';
-import VerifyCertificate from './pages/VerifyCertificate';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import ForgotPassword from './pages/ForgotPassword';
-import ResetPassword from './pages/ResetPassword';
-import NotFound from './pages/NotFound';
-import OAuthCallback from './pages/OAuthCallback';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfService from './pages/TermsOfService';
 
-// Protected pages
-import Dashboard from './pages/Dashboard';
-import Profile from './pages/Profile';
-import CourseDetail from './pages/CourseDetail';
-import CourseLearn from './pages/CourseLearn';
-import CourseCreate from './pages/CourseCreate';
-import ExamTake from './pages/ExamTake';
-import ExamCreate from './pages/ExamCreate';
-import ExamResult from './pages/ExamResult';
-import ExamResults from './pages/ExamResults';
-import AssignmentView from './pages/AssignmentView';
-import CertificateView from './pages/CertificateView';
-import AdminPanel from './pages/AdminPanel';
-import AssignmentCreate from './pages/AssignmentCreate';
-import GradingDashboard from './pages/GradingDashboard';
+// Route-based code splitting for public pages
+const CourseExplore = lazy(() => import('./pages/CourseExplore'));
+const VerifyCertificate = lazy(() => import('./pages/VerifyCertificate'));
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const OAuthCallback = lazy(() => import('./pages/OAuthCallback'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+
+// Route-based code splitting for protected & heavy pages
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Profile = lazy(() => import('./pages/Profile'));
+const CourseDetail = lazy(() => import('./pages/CourseDetail'));
+const CourseLearn = lazy(() => import('./pages/CourseLearn'));
+const CourseCreate = lazy(() => import('./pages/CourseCreate'));
+const ExamTake = lazy(() => import('./pages/ExamTake'));
+const ExamCreate = lazy(() => import('./pages/ExamCreate'));
+const ExamResult = lazy(() => import('./pages/ExamResult'));
+const ExamResults = lazy(() => import('./pages/ExamResults'));
+const AssignmentView = lazy(() => import('./pages/AssignmentView'));
+const CertificateView = lazy(() => import('./pages/CertificateView'));
+const AdminPanel = lazy(() => import('./pages/AdminPanel'));
+const AssignmentCreate = lazy(() => import('./pages/AssignmentCreate'));
+const GradingDashboard = lazy(() => import('./pages/GradingDashboard'));
+
+const RouteFallback = () => (
+  <div className="min-h-[60vh] flex items-center justify-center">
+    <Loader size="md" />
+  </div>
+);
 
 function App() {
   return (
     <Router>
-      <Routes>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
         {/* Auth routes */}
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
@@ -90,6 +101,7 @@ function App() {
         <Route path="/404" element={<MainLayout><NotFound /></MainLayout>} />
         <Route path="*" element={<Navigate to="/404" replace />} />
       </Routes>
+      </Suspense>
     </Router>
   );
 }

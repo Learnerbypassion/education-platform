@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { resetPassword } from '../api/authApi';
 import toast from 'react-hot-toast';
-import { HiOutlineLockClosed as LockIcon, HiOutlineEye, HiOutlineEyeOff } from 'react-icons/hi';
+import { Lock as LockIcon, Eye as HiOutlineEye, EyeOff as HiOutlineEyeOff } from 'lucide-react';
 
 const ResetPassword = () => {
   const [searchParams] = useSearchParams();
