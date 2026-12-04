@@ -109,3 +109,12 @@ export const getMediaUrl = (urlPath) => {
   return `${baseURL}${cleanPath}`;
 };
 
+/**
+ * Return the backend server base URL without trailing slashes or a trailing `/api` segment.
+ */
+export const getServerUrl = () => {
+  const rawUrl = import.meta.env.VITE_SERVER_URL || import.meta.env.VITE_API_URL || '';
+  if (!rawUrl.trim()) return 'http://localhost:5000';
+  return rawUrl.trim().replace(/\/+$/, '').replace(/\/api$/i, '').replace(/\/+$/, '');
+};
+

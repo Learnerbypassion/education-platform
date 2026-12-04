@@ -16,9 +16,10 @@ import {
 } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaGithub } from 'react-icons/fa';
+import { getServerUrl } from '../utils/helpers';
 
 const Register = () => {
-  const serverUrl = import.meta.env.VITE_SERVER_URL || 'http://localhost:5000';
+  const serverUrl = getServerUrl();
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'student' });
   const [showPass, setShowPass] = useState(false);
   const dispatch = useDispatch();

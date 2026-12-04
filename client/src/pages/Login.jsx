@@ -6,9 +6,10 @@ import toast from 'react-hot-toast';
 import { Mail as HiOutlineMail, Lock as HiOutlineLockClosed, Eye as HiOutlineEye, EyeOff as HiOutlineEyeOff, AlertTriangle as HiOutlineExclamation, ArrowRight as HiOutlineArrowRight } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaGithub } from 'react-icons/fa';
+import { getServerUrl } from '../utils/helpers';
 
 const Login = () => {
-  const serverUrl = import.meta.env.VITE_SERVER_URL || 'http://localhost:5000';
+  const serverUrl = getServerUrl();
   const [form, setForm] = useState({ email: '', password: '' });
   const [showPass, setShowPass] = useState(false);
   const dispatch = useDispatch();
