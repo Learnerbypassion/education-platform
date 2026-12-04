@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useSearchParams } from 'react-router-dom';
 import { fetchCourses } from '../store/slices/courseSlice';
 import CourseCard from '../components/course/CourseCard';
 import CustomSelect from '../components/common/CustomSelect';
@@ -10,13 +11,23 @@ import './CourseExplore.css';
 
 const CourseExplore = () => {
   const dispatch = useDispatch();
+  const [searchParams] = useSearchParams();
   const { list: courses = [], loading, pagination } = useSelector((s) => s.courses);
   
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('');
+  const urlSearch = searchParams.get('search') || searchParams.get('q') || '';
+  const urlCategory = searchParams.get('category') || '';
+
+  const [search, setSearch] = useState(urlSearch);
+  const [category, setCategory] = useState(urlCategory);
   const [difficulty, setDifficulty] = useState('');
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(search);
+
+  useEffect(() => {
+    setSearch(urlSearch);
+    setCategory(urlCategory);
+    setPage(1);
+  }, [urlSearch, urlCategory]);
 
   useEffect(() => {
     dispatch(fetchCourses({ search: debouncedSearch, category, difficulty, page, limit: 12 }));
@@ -24,17 +35,13 @@ const CourseExplore = () => {
 
   return (
     <div className="course-explore-page min-h-screen bg-transparent text-slate-900 dark:text-white px-4 py-8 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <div className="space-y-8">
+      <div className="space-y-6">
         
         {/* Editorial Header */}
-        <div className="space-y-2.5 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Curriculum Directory</p>
+        <div className="max-w-2xl">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
             Course Catalog
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Browse structured courses with interactive modules, assignments, and examination pathways leading to verified credentials.
-          </p>
         </div>
 
         {/* Filter & Search Bar */}

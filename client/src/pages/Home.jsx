@@ -18,6 +18,9 @@ const platformPillars = [
   {
     index: '01',
     icon: BookOpen,
+    image: '/images/capability-curriculum.jpg',
+    imageAlt: 'Student studying online with a laptop, textbooks, and study planner',
+    imageClass: 'object-center',
     title: 'Curriculum & Course Delivery',
     desc: 'Structured modules supporting sequential lesson flows, high-definition video streaming, supplemental reading materials, and real-time curriculum progress tracking.',
     href: '/courses',
@@ -26,6 +29,9 @@ const platformPillars = [
   {
     index: '02',
     icon: Timer,
+    image: '/images/capability-assessment.jpg',
+    imageAlt: 'Student completing a technical assessment on a desktop computer',
+    imageClass: 'object-top',
     title: 'Timed Assessment & Examination Engine',
     desc: 'Rigorous online evaluations featuring configurable countdown timers, multi-format question pools, automatic instant scoring, and instructor retake governance.',
     href: '/courses',
@@ -34,6 +40,9 @@ const platformPillars = [
   {
     index: '03',
     icon: ShieldCheck,
+    image: '/images/capability-credential.jpg',
+    imageAlt: 'University graduation diploma certificate with graduation cap and official seal',
+    imageClass: 'object-center',
     title: 'Public Credential Verification Registry',
     desc: 'Official completion certificates equipped with unique verification IDs that universities, employers, and students can independently authenticate without logging in.',
     href: '/verify',
@@ -220,20 +229,15 @@ const Home = () => {
            1. REFERENCE-MATCHED EDITORIAL HERO SECTION
            ══════════════════════════════════════════════════ */}
         <section className="hero-card-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-            {/* Left Column: Headline, Description & CTAs */}
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6 relative z-10">
+            {/* Left Column: Headline & CTA */}
+            <div className="lg:col-span-6 space-y-6 sm:space-y-8 relative z-10">
 
               {/* Editorial Headline */}
               <h1 className="anim-hero-title hero-heading text-[1.65rem] xs:text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.18] text-slate-900 dark:text-white break-words">
                 A deliberate system for structured learning and verified mastery.
               </h1>
-
-              {/* Supporting Description */}
-              <p className="anim-hero-desc hero-subheading text-sm sm:text-base text-slate-700 dark:text-slate-300 font-normal leading-relaxed max-w-xl">
-                EduPlatform unifies course curriculum delivery, timed proctored examinations, assignment grading, and publicly verifiable digital credentials into a cohesive academic workspace.
-              </p>
 
               {/* Action CTA Buttons */}
               <div className="anim-hero-ctas flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -249,7 +253,7 @@ const Home = () => {
             </div>
 
             {/* Right Column: Genuine Student Photograph with Organic Yellow Shape */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end relative">
+            <div className="lg:col-span-6 flex justify-center lg:justify-end relative">
               <div ref={heroVisualRef} className="hero-student-wrapper">
 
                 {/* Decorative Yellow Squiggle (Top-Left) */}
@@ -311,7 +315,7 @@ const Home = () => {
         {/* ══════════════════════════════════════════════════
            2. THREE CONCISE FEATURE HIGHLIGHTS
            ══════════════════════════════════════════════════ */}
-        <section className="mt-20 sm:mt-28 pt-10 border-t border-slate-200 dark:border-slate-800">
+        <section className="mt-10 sm:mt-14 pt-8 border-t border-slate-200 dark:border-slate-800">
 
           <div className="max-w-xl mb-10">
             <span className="text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Core Capabilities</span>
@@ -324,8 +328,19 @@ const Home = () => {
             {platformPillars.map((pillar) => {
               const PillarIcon = pillar.icon;
               return (
-              <div key={pillar.index} className="pillar-card flex flex-col justify-between">
+              <div key={pillar.index} className="pillar-card group flex flex-col justify-between">
                 <div className="space-y-3">
+                  <div className="mb-4 aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+                    <img
+                      src={pillar.image}
+                      alt={pillar.imageAlt}
+                      width={600}
+                      height={375}
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-full w-full object-cover ${pillar.imageClass} transition-transform duration-300 group-hover:scale-[1.02]`}
+                    />
+                  </div>
                   <div className="flex items-center justify-between">
                     <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white flex items-center justify-center">
                       <PillarIcon size={18} strokeWidth={1.75} aria-hidden="true" />

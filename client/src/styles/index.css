@@ -441,7 +441,41 @@ html[data-theme='dark'] ::-webkit-scrollbar-thumb:hover { background: rgba(255, 
   .btn-sm { padding: 0.375rem 0.875rem !important; font-size: var(--font-size-xs) !important; border-radius: var(--radius-sm) !important; }
   .btn-lg { padding: 0.75rem 1.75rem !important; font-size: var(--font-size-base) !important; border-radius: var(--radius-md) !important; }
 
-  /* ─── Input Styling ─────────────────────────── */
+  /* ─── Empty States ──────────────────────────── */
+  .empty-state-card {
+    @apply flex flex-col items-center justify-center px-8 py-16 text-center;
+    border-radius: var(--radius-lg) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+  }
+
+  .empty-state-icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    background: var(--bg-secondary) !important;
+    color: var(--text-muted) !important;
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--space-base);
+    border: 1px solid var(--border-color);
+  }
+
+  /* ─── Restrained Badges ──────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .badge-primary { @apply bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700; }
+  .badge-accent { @apply bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50; }
+  .badge-info { @apply bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700; }
+  .badge-success { @apply bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50; }
+  .badge-warning { @apply bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50; }
+}
+
+@layer components {
+  /* ─── Input Styling (kept in components layer so utilities like pl-10 / pr-10 override padding) ─── */
   .input-field {
     width: 100%;
     border-radius: var(--radius-sm);
@@ -474,38 +508,6 @@ html[data-theme='dark'] ::-webkit-scrollbar-thumb:hover { background: rgba(255, 
     border-color: rgba(255, 255, 255, 0.4);
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
   }
-
-  /* ─── Empty States ──────────────────────────── */
-  .empty-state-card {
-    @apply flex flex-col items-center justify-center px-8 py-16 text-center;
-    border-radius: var(--radius-lg) !important;
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border-color) !important;
-  }
-
-  .empty-state-icon-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-full);
-    background: var(--bg-secondary) !important;
-    color: var(--text-muted) !important;
-    width: 56px;
-    height: 56px;
-    margin-bottom: var(--space-base);
-    border: 1px solid var(--border-color);
-  }
-
-  /* ─── Restrained Badges ──────────────────────── */
-  .badge {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
-  }
-
-  .badge-primary { @apply bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700; }
-  .badge-accent { @apply bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50; }
-  .badge-info { @apply bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700; }
-  .badge-success { @apply bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50; }
-  .badge-warning { @apply bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50; }
 }
 
 /* ─── Layout Section ───────────────────────────── */

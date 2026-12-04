@@ -4,10 +4,11 @@ import { useDispatch } from 'react-redux';
 import { useAuth } from '../../hooks/useAuth';
 import { logout } from '../../store/slices/authSlice';
 import { toggleSidebar } from '../../store/slices/uiSlice';
-import { Menu as HiOutlineMenu, Bell as HiOutlineBell, Search as HiOutlineSearch, Moon as HiMoon, Sun as HiSun } from 'lucide-react';
+import { Menu as HiOutlineMenu, Bell as HiOutlineBell, Moon as HiMoon, Sun as HiSun } from 'lucide-react';
 import { getInitials, getMediaUrl } from '../../utils/helpers';
 import { useTheme } from '../../context/ThemeContext';
 import BrandLogo from './BrandLogo';
+import CourseSearchBar from './CourseSearchBar';
 import { getNotifications, markAsRead, markAllAsRead } from '../../api/notificationApi';
 import './Navbar.css';
 
@@ -101,6 +102,8 @@ const Navbar = () => {
     return `${days}d ago`;
   };
 
+  const isHomePage = location.pathname === '/';
+
   return (
     <nav className="navbar" id="main-navbar">
       <div className="navbar-inner">
@@ -123,6 +126,8 @@ const Navbar = () => {
           )}
         </div>
 
+        {isHomePage && <CourseSearchBar idPrefix="desktop" className="navbar-search-desktop" />}
+
         <div className="navbar-right">
           <button
             onClick={toggleTheme}
@@ -131,9 +136,6 @@ const Navbar = () => {
             id="theme-toggle-btn"
           >
             {theme === 'light' ? <HiMoon size={18} /> : <HiSun size={18} />}
-          </button>
-          <button className="btn-icon-nav navbar-search-btn" onClick={() => navigate('/courses')} aria-label="Search">
-            <HiOutlineSearch size={18} />
           </button>
 
           {isAuthenticated ? (
@@ -230,6 +232,11 @@ const Navbar = () => {
           )}
         </div>
       </div>
+      {isHomePage && (
+        <div className="navbar-mobile-search-bar">
+          <CourseSearchBar idPrefix="mobile" />
+        </div>
+      )}
     </nav>
   );
 };
