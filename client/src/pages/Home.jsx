@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import HeroBackground from '../components/background/heroBackground';
 import {
@@ -91,12 +91,130 @@ const faqList = [
 
 const Home = () => {
   const [openFaq, setOpenFaq] = useState(null);
+  const heroVisualRef = useRef(null);
+  const dotRefs = useRef([]);
+
+  useEffect(() => {
+    const wrapper = heroVisualRef.current;
+    if (!wrapper) return;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotionQuery.matches) return;
+
+    const state = {
+      tx: 0,
+      ty: 0,
+      cx: 0,
+      cy: 0,
+      tProx: 0,
+      cProx: 0,
+      pointerX: -9999,
+      pointerY: -9999,
+      active: false,
+    };
+
+    let rafId = null;
+
+    const tick = () => {
+      state.cx += (state.tx - state.cx) * 0.1;
+      state.cy += (state.ty - state.cy) * 0.1;
+      state.cProx += (state.tProx - state.cProx) * 0.1;
+
+      wrapper.style.setProperty('--mx', state.cx.toFixed(4));
+      wrapper.style.setProperty('--my', state.cy.toFixed(4));
+      wrapper.style.setProperty('--m-prox', state.cProx.toFixed(4));
+
+      // Individual reactive scaling & glow for the 4x4 dot matrix
+      for (let i = 0; i < dotRefs.current.length; i++) {
+        const dot = dotRefs.current[i];
+        if (!dot) continue;
+        if (!state.active) {
+          dot.style.transform = '';
+          dot.style.backgroundColor = '';
+          continue;
+        }
+        const rect = dot.getBoundingClientRect();
+        const dx = state.pointerX - (rect.left + rect.width * 0.5);
+        const dy = state.pointerY - (rect.top + rect.height * 0.5);
+        const dist = Math.hypot(dx, dy);
+        const radius = 120;
+        if (dist < radius) {
+          const p = 1 - dist / radius;
+          const ease = p * p * (3 - 2 * p);
+          const scale = 1 + ease * 1.15;
+          const pull = ease * 4;
+          const inv = dist > 0.001 ? 1 / dist : 0;
+          dot.style.transform = `translate3d(${(dx * inv * pull).toFixed(2)}px, ${(dy * inv * pull).toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+          dot.style.backgroundColor = ease > 0.25 ? '#FBBF24' : '';
+        } else {
+          dot.style.transform = '';
+          dot.style.backgroundColor = '';
+        }
+      }
+
+      const settled =
+        Math.abs(state.tx - state.cx) < 0.0005 &&
+        Math.abs(state.ty - state.cy) < 0.0005 &&
+        Math.abs(state.tProx - state.cProx) < 0.0005;
+
+      if (!settled || state.active) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const startLoop = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const handlePointerMove = (e) => {
+      const vw = Math.max(1, window.innerWidth);
+      const vh = Math.max(1, window.innerHeight);
+      state.tx = Math.max(-1, Math.min(1, (e.clientX / vw - 0.5) * 2));
+      state.ty = Math.max(-1, Math.min(1, (e.clientY / vh - 0.5) * 2));
+      state.pointerX = e.clientX;
+      state.pointerY = e.clientY;
+      state.active = true;
+
+      const rect = wrapper.getBoundingClientRect();
+      const centerX = rect.left + rect.width * 0.5;
+      const centerY = rect.top + rect.height * 0.5;
+      const dist = Math.hypot(e.clientX - centerX, e.clientY - centerY);
+      const maxDist = Math.max(rect.width, rect.height) * 0.9;
+      const p = Math.max(0, 1 - dist / maxDist);
+      state.tProx = p * p * (3 - 2 * p);
+
+      startLoop();
+    };
+
+    const handlePointerLeave = () => {
+      state.tx = 0;
+      state.ty = 0;
+      state.tProx = 0;
+      state.active = false;
+      startLoop();
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    document.addEventListener('pointerleave', handlePointerLeave);
+    window.addEventListener('blur', handlePointerLeave);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('pointerleave', handlePointerLeave);
+      window.removeEventListener('blur', handlePointerLeave);
+    };
+  }, []);
 
   return (
     <div className="home-root min-h-screen text-slate-900 dark:text-white relative">
       <HeroBackground />
 
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-12 md:pt-16 pb-20 sm:pb-32">
+      <div className="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-12 md:pt-16 pb-20 sm:pb-32">
 
         {/* ══════════════════════════════════════════════════
            1. REFERENCE-MATCHED EDITORIAL HERO SECTION
@@ -132,7 +250,7 @@ const Home = () => {
 
             {/* Right Column: Genuine Student Photograph with Organic Yellow Shape */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end relative">
-              <div className="hero-student-wrapper">
+              <div ref={heroVisualRef} className="hero-student-wrapper">
 
                 {/* Decorative Yellow Squiggle (Top-Left) */}
                 <svg
@@ -158,7 +276,13 @@ const Home = () => {
                 <div className="hero-deco-dots" aria-hidden="true">
                   <div className="grid grid-cols-4 gap-2">
                     {Array.from({ length: 16 }).map((_, i) => (
-                      <span key={i} className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+                      <span
+                        key={i}
+                        ref={(el) => {
+                          dotRefs.current[i] = el;
+                        }}
+                        className="hero-deco-dot-item w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"
+                      />
                     ))}
                   </div>
                 </div>
