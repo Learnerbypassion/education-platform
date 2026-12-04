@@ -38,18 +38,33 @@ const ForgotPassword = () => {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4" id="forgot-password-form">
             <div>
               <label htmlFor="reset-email" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">Email</label>
-              <div className="relative">
-                <MailIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input id="reset-email" type="email" className="input-field pl-10" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              <div className="relative flex items-center">
+                <MailIcon size={18} className="pointer-events-none absolute left-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
+                <input
+                  id="reset-email"
+                  type="email"
+                  style={{ paddingLeft: '2.75rem' }}
+                  className="input-field pl-11"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
               </div>
             </div>
             <button type="submit" className="btn btn-primary w-full" disabled={loading}>
               {loading ? 'Sending link...' : 'Send Reset Link'}
             </button>
           </form>
-          <p className="mt-5 text-center text-sm text-slate-600 dark:text-slate-300">
-            Remember your password? <Link to="/login" className="font-semibold text-brand-600">Sign in</Link>
-          </p>
+          <div className="mt-5 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+            <span>Remember your password?</span>
+            <Link
+              to="/login"
+              className="inline-flex items-center justify-center px-3 py-1 text-xs font-semibold rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800/90 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition-all shadow-xs cursor-pointer"
+            >
+              Sign in
+            </Link>
+          </div>
         </>
       )}
     </div>
