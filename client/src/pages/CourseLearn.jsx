@@ -7,21 +7,24 @@ import { generateCertificate, getMyCertificates } from '../api/certificateApi';
 import Loader from '../components/common/Loader';
 import toast from 'react-hot-toast';
 import { 
-  HiOutlineBookOpen, 
-  HiOutlineChevronRight, 
-  HiOutlineChevronDown, 
-  HiOutlinePlay, 
-  HiOutlineDocumentText, 
-  HiOutlineMenu, 
-  HiOutlineX,
-  HiOutlineArrowLeft,
-  HiOutlineCloudDownload,
-  HiOutlineAcademicCap,
-  HiOutlineLightningBolt,
-  HiOutlineExclamationCircle,
-  HiOutlinePencilAlt,
-  HiOutlineSparkles
-} from 'react-icons/hi';
+  BookOpen as HiOutlineBookOpen, 
+  ChevronRight as HiOutlineChevronRight, 
+  ChevronDown as HiOutlineChevronDown, 
+  Play as HiOutlinePlay, 
+  FileText as HiOutlineDocumentText, 
+  Menu as HiOutlineMenu, 
+  X as HiOutlineX, 
+  ArrowLeft as HiOutlineArrowLeft, 
+  Download as HiOutlineCloudDownload, 
+  GraduationCap as HiOutlineAcademicCap, 
+  Zap as HiOutlineLightningBolt, 
+  AlertCircle as HiOutlineExclamationCircle, 
+  SquarePen as HiOutlinePencilAlt, 
+  Sparkles as HiOutlineSparkles,
+  ClipboardList,
+  Award,
+  Lock
+} from 'lucide-react';
 import './CourseLearn.css';
 import DOMPurify from 'dompurify';
 
@@ -506,29 +509,29 @@ const CourseLearn = () => {
   const currentLessonIndex = activeLesson ? allLessons.findIndex(l => l._id === activeLesson._id) : -1;
   const prevLesson = currentLessonIndex > 0 ? allLessons[currentLessonIndex - 1] : null;
 
-  // Dynamic Color Phase Styles (0-29%: Red, 30-79%: Yellow, 80-100%: Green)
+  // Dynamic Progress Styles (Restrained Minimal Premium)
   const getProgressColorStyle = (percent) => {
     const p = Number(percent);
     if (p < 30) {
       return {
-        glow: 'shadow-[0_0_12px_rgba(244,63,94,0.5)] animate-pulse',
-        color: '#f43f5e',
-        bg: 'rgba(244,63,94,0.12)',
-        fillGradient: 'linear-gradient(90deg, #f43f5e, #fb7185)'
+        glow: '',
+        color: '#64748b',
+        bg: 'rgba(100, 116, 139, 0.1)',
+        fillGradient: '#475569'
       };
     } else if (p < 80) {
       return {
-        glow: 'shadow-[0_0_12px_rgba(245,158,11,0.5)]',
-        color: '#f59e0b',
-        bg: 'rgba(245,158,11,0.12)',
-        fillGradient: 'linear-gradient(90deg, #f59e0b, #fbbf24)'
+        glow: '',
+        color: '#b45309',
+        bg: 'rgba(180, 83, 9, 0.1)',
+        fillGradient: '#d97706'
       };
     } else {
       return {
-        glow: 'shadow-[0_0_15px_rgba(16,185,129,0.6)]',
-        color: '#10b981',
-        bg: 'rgba(16,185,129,0.12)',
-        fillGradient: 'linear-gradient(90deg, #10b981, #34d399)'
+        glow: '',
+        color: '#15803d',
+        bg: 'rgba(21, 128, 61, 0.12)',
+        fillGradient: '#16a34a'
       };
     }
   };
@@ -570,7 +573,7 @@ const CourseLearn = () => {
     return (
       <div className="classroom-loading-screen flex min-h-screen items-center justify-center bg-slate-50 dark:bg-[#06070c] p-6">
         <div className="max-w-md w-full glass-card p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl flex flex-col items-center text-center animate-fade-in">
-          <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl mb-4 border border-indigo-500/20">
+          <div className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white flex items-center justify-center text-3xl mb-4 border border-slate-200 dark:border-slate-700">
             <HiOutlineAcademicCap size={32} className="animate-pulse" />
           </div>
           <h3 className="text-xl font-black text-slate-900 dark:text-white font-heading tracking-tight mb-2">
@@ -704,7 +707,7 @@ const CourseLearn = () => {
                 onClick={handleSelectAssessments}
               >
                 <div className="classroom-progress-circle-small">
-                  <span>📝</span>
+                  <ClipboardList size={13} />
                 </div>
                 <span className="chapter-title">Exams & Assignments</span>
               </button>
@@ -719,7 +722,7 @@ const CourseLearn = () => {
               className="btn-detail-primary text-center block w-full py-3 font-extrabold shadow-lg cursor-pointer"
               title="Open your earned certificate"
             >
-              View Certificate 🏆
+              <span className="inline-flex items-center justify-center gap-2"><Award size={16} /><span>View Certificate</span></span>
             </button>
           ) : isClaimable ? (
             <button
@@ -728,7 +731,7 @@ const CourseLearn = () => {
               className="btn-detail-primary w-full py-3 font-extrabold shadow-lg cursor-pointer"
               title="Claim and open your official certificate"
             >
-              {generatingCert ? 'Generating Certificate...' : 'Claim Certificate 🎓'}
+              {generatingCert ? 'Generating Certificate...' : 'Claim Certificate'}
             </button>
           ) : (
             <div className="flex flex-col gap-1.5 w-full">
@@ -738,7 +741,7 @@ const CourseLearn = () => {
                 className="w-full py-3 px-4 rounded-xl bg-slate-200 dark:bg-white/5 text-slate-400 dark:text-slate-500 font-extrabold text-xs cursor-not-allowed border border-slate-300 dark:border-white/10 flex items-center justify-center gap-2 select-none filter-none"
                 title="Complete all lessons and assessments to unlock certificate"
               >
-                <span>Certificate Locked 🔒</span>
+                <Lock size={14} /><span>Certificate Locked</span>
               </button>
               <p className="text-[11px] text-center text-slate-400 dark:text-slate-500 font-semibold px-1">
                 {!isAllLessonsCompleted
@@ -795,12 +798,12 @@ const CourseLearn = () => {
               })()
             ) : (
               <div className="classroom-document-placeholder">
-                <HiOutlineDocumentText size={56} className="text-indigo-500" />
+                <HiOutlineDocumentText size={56} className="text-slate-900 dark:text-white" />
                 <span className="text-slate-900 dark:text-white text-base font-extrabold">Document Material & Learning Content</span>
                 {activeLesson.attachments && activeLesson.attachments.length > 0 && (
                   <div className="classroom-attachment-downloads mt-2">
                     {activeLesson.attachments.map((file, fIdx) => (
-                      <a key={fIdx} href={file.url} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-xl text-xs font-bold inline-flex items-center gap-2 shadow-md transition-all duration-300">
+                      <a key={fIdx} href={file.url} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl text-xs font-bold inline-flex items-center gap-2 shadow-md transition-all duration-300">
                         <HiOutlineCloudDownload size={16} /> Download {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)
                       </a>
                     ))}
@@ -870,7 +873,7 @@ const CourseLearn = () => {
                     )}
                     <div className="material-card-left">
                       <div className="material-card-icon-box">
-                        <HiOutlineAcademicCap size={20} className="text-slate-700 dark:text-slate-300" />
+                        <HiOutlineAcademicCap size={20} />
                       </div>
                     </div>
                     <div className="material-card-center">
@@ -933,7 +936,7 @@ const CourseLearn = () => {
                     )}
                     <div className="material-card-left">
                       <div className="material-card-icon-box">
-                        <HiOutlineDocumentText size={20} className="text-slate-700 dark:text-slate-300" />
+                        <HiOutlineDocumentText size={20} />
                       </div>
                     </div>
                     <div className="material-card-center">
@@ -1003,9 +1006,9 @@ const CourseLearn = () => {
                           aria-label={isVideoType ? "Play Lesson Video" : "Open Notes"}
                         >
                           {isVideoType ? (
-                            <HiOutlinePlay className="ml-0.5 text-indigo-600 dark:text-indigo-400 group-hover:text-white transition-colors" />
+                            <HiOutlinePlay className="ml-0.5 transition-colors" />
                           ) : (
-                            <HiOutlineDocumentText className="text-indigo-600 dark:text-indigo-400 group-hover:text-white transition-colors" />
+                            <HiOutlineDocumentText className="transition-colors" />
                           )}
                         </button>
                       </div>
@@ -1019,7 +1022,7 @@ const CourseLearn = () => {
                             </span>
                           )}
                         </div>
-                        <h4 className="material-title group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{les.title}</h4>
+                        <h4 className="material-title group-hover:text-slate-900 dark:group-hover:text-white transition-colors">{les.title}</h4>
                         {les.content && (
                           <p className="material-desc">
                             {les.content.replace(/<[^>]*>/g, '').substring(0, 150)}...

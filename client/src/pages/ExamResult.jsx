@@ -3,17 +3,18 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getExamResults, getExam } from '../api/examApi';
 import Loader from '../components/common/Loader';
 import toast from 'react-hot-toast';
-import {
-  HiOutlineAcademicCap,
-  HiOutlineArrowLeft,
-  HiOutlineCheckCircle,
-  HiOutlineClock,
-  HiOutlineExclamationCircle,
-  HiOutlineRefresh,
-  HiOutlineShieldCheck,
-  HiOutlineSparkles,
-  HiOutlineArrowRight
-} from 'react-icons/hi';
+import { 
+  GraduationCap as HiOutlineAcademicCap, 
+  ArrowLeft as HiOutlineArrowLeft, 
+  CircleCheck as HiOutlineCheckCircle, 
+  Clock as HiOutlineClock, 
+  AlertCircle as HiOutlineExclamationCircle, 
+  RefreshCw as HiOutlineRefresh, 
+  ShieldCheck as HiOutlineShieldCheck, 
+  Sparkles as HiOutlineSparkles, 
+  ArrowRight as HiOutlineArrowRight,
+  XCircle
+} from 'lucide-react';
 import { formatDate } from '../utils/helpers';
 import './ExamResult.css';
 
@@ -222,7 +223,7 @@ const ExamResult = () => {
             <span className={`inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider ${
               isPassed ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
             }`}>
-              <span className={`w-2 h-2 rounded-full ${isPassed ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+              {isPassed ? <HiOutlineCheckCircle size={14} /> : <XCircle size={14} />}
               {isPassed ? 'Passed' : 'Failed'}
             </span>
           </div>
@@ -300,7 +301,7 @@ const ExamResult = () => {
                     {sub.isPassed ? 'Passed' : 'Failed'}
                   </span>
                   {idx === 0 && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
                       Latest
                     </span>
                   )}

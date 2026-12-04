@@ -7,7 +7,7 @@ import CourseCard from '../components/course/CourseCard';
 import { getStudentStats, getInstructorStats, getAdminStats } from '../api/analyticsApi';
 import { getEnrolledCourses, getInstructorCourses, togglePublish } from '../api/courseApi';
 import { getInstructorAttemptRequests, updateAttemptRequestStatus } from '../api/examApi';
-import { HiOutlineBookOpen, HiOutlineAcademicCap, HiOutlineClipboardCheck, HiOutlineUsers, HiOutlineChartBar, HiOutlineDocumentText, HiOutlineGlobeAlt, HiOutlineEyeOff, HiOutlinePencil } from 'react-icons/hi';
+import { BookOpen as HiOutlineBookOpen, GraduationCap as HiOutlineAcademicCap, ClipboardCheck as HiOutlineClipboardCheck, Users as HiOutlineUsers, BarChart3 as HiOutlineChartBar, FileText as HiOutlineDocumentText, Globe as HiOutlineGlobeAlt, EyeOff as HiOutlineEyeOff, Pencil as HiOutlinePencil } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const Dashboard = () => {
@@ -389,13 +389,13 @@ const Dashboard = () => {
     <div className="space-y-6 animate-fade-in">
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131c] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wider font-semibold text-slate-400">Workspace Overview</p>
+          <p className="text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-300">Workspace Overview</p>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
             Welcome back, {user?.name}
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Summary of your current academic coursework and platform activities.</p>
+          <p className="text-xs text-slate-600 dark:text-slate-300">Summary of your current academic coursework and platform activities.</p>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-slate-100 dark:bg-slate-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 self-start md:self-auto">
+        <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-100 border border-slate-200 dark:border-slate-700 self-start md:self-auto">
           <span className="w-1.5 h-1.5 rounded-full bg-slate-900 dark:bg-white" />
           <span>{user?.role}</span>
         </div>
@@ -413,38 +413,38 @@ const Dashboard = () => {
           <div className="grid md:grid-cols-2 gap-6 mt-6">
             {/* Upcoming Exams */}
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131c] p-5 shadow-xs">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-4">
                 Upcoming Examinations
               </h3>
               {stats.upcomingExams && stats.upcomingExams.length > 0 ? (
                 <div className="space-y-3">
                   {stats.upcomingExams.map((exam) => (
-                    <div key={exam._id} className="border-b border-slate-100 dark:border-slate-850 pb-3 last:border-0 last:pb-0">
+                    <div key={exam._id} className="border-b border-slate-100 dark:border-slate-800 pb-3 last:border-0 last:pb-0">
                       <h4 className="font-semibold text-slate-900 dark:text-white text-xs">{exam.title}</h4>
-                      <p className="text-[11px] text-slate-500 mt-0.5">{exam.courseId?.title}</p>
-                      <p className="text-[11px] text-slate-400 font-mono mt-1">
+                      <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">{exam.courseId?.title}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-1">
                         Scheduled: {new Date(exam.startDate).toLocaleString()}
                       </p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-6 text-slate-400 text-xs">No exams currently scheduled.</div>
+                <div className="text-center py-6 text-slate-500 dark:text-slate-300 text-xs">No exams currently scheduled.</div>
               )}
             </div>
 
             {/* Recent Submissions */}
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131c] p-5 shadow-xs">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-4">
                 Recent Submissions
               </h3>
               {stats.recentSubmissions && stats.recentSubmissions.length > 0 ? (
                 <div className="space-y-3">
                   {stats.recentSubmissions.map((sub) => (
-                    <div key={sub._id} className="border-b border-slate-100 dark:border-slate-850 pb-3 last:border-0 last:pb-0 flex justify-between items-center gap-3">
+                    <div key={sub._id} className="border-b border-slate-100 dark:border-slate-800 pb-3 last:border-0 last:pb-0 flex justify-between items-center gap-3">
                       <div>
                         <h4 className="font-semibold text-slate-900 dark:text-white text-xs">{sub.examId?.title || sub.assignmentId?.title || 'Submission'}</h4>
-                        <p className="text-[11px] text-slate-500 mt-0.5">{sub.courseId?.title} • <span className="capitalize">{sub.type}</span></p>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">{sub.courseId?.title} • <span className="capitalize">{sub.type}</span></p>
                       </div>
                       <span className="font-mono text-xs font-semibold text-slate-900 dark:text-white">
                         {sub.score}/{sub.totalMarks}
@@ -453,7 +453,7 @@ const Dashboard = () => {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-6 text-slate-400 text-xs">No recent submissions found.</div>
+                <div className="text-center py-6 text-slate-500 dark:text-slate-300 text-xs">No recent submissions found.</div>
               )}
             </div>
           </div>

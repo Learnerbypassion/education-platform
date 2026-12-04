@@ -3,7 +3,7 @@ import API from '../api/axios';
 import { getAdminStats } from '../api/analyticsApi';
 import Loader from '../components/common/Loader';
 import toast from 'react-hot-toast';
-import { HiOutlineUserRemove, HiOutlineAcademicCap, HiOutlineUserGroup, HiOutlineBookOpen, HiOutlineCollection, HiOutlineBadgeCheck } from 'react-icons/hi';
+import { UserMinus as HiOutlineUserRemove, GraduationCap as HiOutlineAcademicCap, Users as HiOutlineUserGroup, BookOpen as HiOutlineBookOpen, Layers as HiOutlineCollection, BadgeCheck as HiOutlineBadgeCheck } from 'lucide-react';
 import { formatDate } from '../utils/helpers';
 import './AdminPanel.css';
 

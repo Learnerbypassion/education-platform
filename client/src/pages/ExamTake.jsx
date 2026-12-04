@@ -4,16 +4,22 @@ import { takeExam, submitExam } from '../api/examApi';
 import Loader from '../components/common/Loader';
 import toast from 'react-hot-toast';
 import { 
-  HiOutlineClock, 
-  HiOutlineExclamationCircle, 
-  HiOutlineShieldCheck, 
-  HiOutlineInformationCircle, 
-  HiCheck, 
-  HiChevronLeft, 
-  HiChevronRight, 
-  HiArrowLeft,
-  HiOutlineArrowRight
-} from 'react-icons/hi';
+  Clock as HiOutlineClock, 
+  AlertCircle as HiOutlineExclamationCircle, 
+  ShieldCheck as HiOutlineShieldCheck, 
+  Info as HiOutlineInformationCircle, 
+  Check as HiCheck, 
+  ChevronLeft as HiChevronLeft, 
+  ChevronRight as HiChevronRight, 
+  ArrowLeft as HiArrowLeft, 
+  ArrowRight as HiOutlineArrowRight,
+  AlertTriangle,
+  CircleCheck,
+  XCircle,
+  Save,
+  Target,
+  X
+} from 'lucide-react';
 import './ExamTake.css';
 
 const ExamTake = () => {
@@ -280,20 +286,20 @@ const ExamTake = () => {
     return (
       <div className="exam-loading-wrapper">
         <div className="exam-loading-card animate-fade-in">
-          <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl border border-indigo-500/20">
-            <HiOutlineShieldCheck size={36} className="animate-pulse" />
+          <div className="w-14 h-14 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white flex items-center justify-center border border-slate-200 dark:border-slate-700">
+            <HiOutlineShieldCheck size={28} />
           </div>
           <div>
-            <h3 className="text-xl font-black text-slate-900 dark:text-white font-heading tracking-tight mb-2">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white font-heading tracking-tight mb-2">
               {submitting ? 'Submitting & Grading Assessment' : 'Preparing Secure Assessment Console'}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto font-medium">
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto font-medium leading-relaxed">
               {submitting ? 'Please do not close or refresh this tab while your answers are being evaluated...' : 'Verifying student credentials, initializing proctoring protocols, and loading questions...'}
             </p>
           </div>
           <Loader size="md" text={submitting ? 'Recording and evaluating score...' : 'Syncing examination session...'} />
           <div className="secure-loading-indicator">
-            <HiOutlineShieldCheck />
+            <HiOutlineShieldCheck size={15} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>{submitting ? 'Secure Submission Active' : 'Assessment Session Initialized'}</span>
           </div>
         </div>
@@ -353,11 +359,11 @@ const ExamTake = () => {
         <div className="w-full max-w-xl bg-white dark:bg-[#11131c] p-8 sm:p-10 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden text-center">
           
           {/* Status Icon */}
-          <div className="mx-auto w-16 h-16 rounded-full flex items-center justify-center text-3xl border bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 mb-6">
+          <div className="mx-auto w-14 h-14 rounded-xl flex items-center justify-center border bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white mb-5">
             {isPassed ? (
-              <HiOutlineShieldCheck size={36} className="text-emerald-600 dark:text-emerald-400" />
+              <CircleCheck size={28} className="text-emerald-600 dark:text-emerald-400" />
             ) : (
-              <HiOutlineExclamationCircle size={36} className="text-rose-600 dark:text-rose-400" />
+              <XCircle size={28} className="text-rose-600 dark:text-rose-400" />
             )}
           </div>
 
@@ -371,53 +377,54 @@ const ExamTake = () => {
           </p>
 
           {/* Score Badge Card */}
-          <div className="my-8 p-6 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] flex flex-col items-center justify-center gap-1">
+          <div className="my-8 p-6 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-1">
             <span className="text-5xl font-bold text-slate-900 dark:text-white tracking-tight font-heading">
               {percentage}%
             </span>
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500 mt-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">
               Overall Score
             </span>
           </div>
 
           {/* 4 Metric Grid Cards */}
           <div className="grid grid-cols-2 gap-3.5 mb-8">
-            <div className="p-4 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] text-left">
-              <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-left">
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
                 Marks Secured
               </span>
-              <span className="text-base font-black text-slate-900 dark:text-white font-heading">
+              <span className="text-base font-bold text-slate-900 dark:text-white font-heading">
                 {score} / {totalMarks}
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] text-left">
-              <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-left">
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
                 Evaluation Status
               </span>
-              <span className={`inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider ${
+              <span className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${
                 isPassed ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
               }`}>
-                <span className={`w-2 h-2 rounded-full ${isPassed ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                {isPassed ? 'Passed' : 'Failed'}
+                {isPassed ? <CircleCheck size={14} /> : <XCircle size={14} />}
+                <span>{isPassed ? 'Passed' : 'Failed'}</span>
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] text-left">
-              <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-left">
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
                 Attempt Registered
               </span>
-              <span className="text-base font-black text-slate-900 dark:text-white font-heading">
+              <span className="text-base font-bold text-slate-900 dark:text-white font-heading">
                 #{submissionResult.attemptNumber || 1}
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] text-left">
-              <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-left">
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
                 Verification Status
               </span>
-              <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1">
-                Verified ✓
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1.5">
+                <HiOutlineShieldCheck size={14} />
+                <span>Verified</span>
               </span>
             </div>
           </div>
@@ -474,12 +481,13 @@ const ExamTake = () => {
       {/* HEADER ROW */}
       <div className="exam-take-header">
         <div className="exam-take-title">
-          <div className="exam-title-pill">Assessment Console</div>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Assessment Console
+          </span>
           <h2>{exam.title}</h2>
           <div className="proctor-badge">
-            <span className="proctor-pulse-dot" />
-            <HiOutlineShieldCheck className="text-emerald-500" size={16} />
-            <span>Secure proctored session active (Violations: {violations}/3)</span>
+            <HiOutlineShieldCheck className="text-emerald-600 dark:text-emerald-400 shrink-0" size={15} />
+            <span>Proctored session active • Violations: {violations}/3</span>
           </div>
         </div>
         
@@ -530,7 +538,7 @@ const ExamTake = () => {
           </div>
           <div className="pt-2 border-t border-slate-200 dark:border-white/5">
             <button 
-              className="w-full py-3.5 px-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 text-white rounded-2xl font-extrabold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-95 transition-all duration-300"
+              className="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl font-semibold text-sm transition-colors cursor-pointer"
               onClick={() => setShowConfirmModal(true)}
             >
               Submit Assessment →
@@ -571,21 +579,21 @@ const ExamTake = () => {
                   })
                 ) : (
                   <div className="exam-input-container">
-                    <input type="text" className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 font-semibold text-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all" placeholder="Type your answer here..." value={answers[currentQuestion._id] || ''} onChange={(e) => handleTextChange(currentQuestion._id, e.target.value)} id="text-answer-input" />
+                    <input type="text" className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 font-medium text-sm focus:outline-none focus:border-slate-900 dark:focus:border-white transition-colors" placeholder="Type your answer here..." value={answers[currentQuestion._id] || ''} onChange={(e) => handleTextChange(currentQuestion._id, e.target.value)} id="text-answer-input" />
                   </div>
                 )}
               </div>
 
               <div className="exam-q-actions">
                 <button 
-                  className="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-extrabold text-xs hover:bg-slate-100 dark:hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-2 transition-all" 
+                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold text-xs hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-2 transition-colors cursor-pointer" 
                   disabled={activeIdx === 0} 
                   onClick={() => setActiveIdx(activeIdx - 1)}
                 >
                   <HiChevronLeft size={16} /> Previous Question
                 </button>
                 <button 
-                  className="px-6 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-md disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-2 transition-all" 
+                  className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-2 transition-colors cursor-pointer" 
                   disabled={activeIdx === questions.length - 1} 
                   onClick={() => setActiveIdx(activeIdx + 1)}
                 >
@@ -605,32 +613,39 @@ const ExamTake = () => {
           <div className="exam-modal-card glass-card animate-scale-in" onClick={(e) => e.stopPropagation()}>
             <div className="exam-modal-header">
               <h3>Exam Rules & Guidelines</h3>
-              <button className="modal-close-btn" onClick={() => setShowInstructions(false)}>&times;</button>
+              <button
+                type="button"
+                className="modal-close-btn"
+                onClick={() => setShowInstructions(false)}
+                aria-label="Close exam rules"
+              >
+                <X size={16} />
+              </button>
             </div>
             <div className="exam-modal-body">
               <div className="instruction-item">
-                <span className="inst-icon inst-icon-warning">⚠️</span>
+                <span className="inst-icon inst-icon-warning"><AlertTriangle size={16} /></span>
                 <div>
                   <strong>Secure Proctoring Active</strong>
                   <p>Do not switch tabs or leave the browser window. System tracks focus. 3 violations auto-submits your exam immediately.</p>
                 </div>
               </div>
               <div className="instruction-item">
-                <span className="inst-icon inst-icon-clock">⏰</span>
+                <span className="inst-icon inst-icon-clock"><HiOutlineClock size={16} /></span>
                 <div>
                   <strong>Time Constraint</strong>
                   <p>You have {exam.duration} minutes to complete this exam. The timer runs continuously once started.</p>
                 </div>
               </div>
               <div className="instruction-item">
-                <span className="inst-icon inst-icon-target">🎯</span>
+                <span className="inst-icon inst-icon-target"><Target size={16} /></span>
                 <div>
                   <strong>Passing Score & Marks</strong>
                   <p>Passing marks is {exam.passingMarks} out of {exam.totalMarks}. Ensure you answer all questions before submitting.</p>
                 </div>
               </div>
               <div className="instruction-item">
-                <span className="inst-icon inst-icon-save">💾</span>
+                <span className="inst-icon inst-icon-save"><Save size={16} /></span>
                 <div>
                   <strong>Auto-Saving</strong>
                   <p>Your answers are kept locally. Make sure to press Submit Exam when done.</p>

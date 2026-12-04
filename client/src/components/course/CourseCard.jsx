@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HiOutlineArrowRight, HiOutlineClock } from 'react-icons/hi';
+import { ArrowRight as HiOutlineArrowRight } from 'lucide-react';
 import { getCategoryLabel, truncateText, getInitials, getCourseThumbnail, getMediaUrl } from '../../utils/helpers';
 import './CourseCard.css';
 
@@ -17,6 +17,10 @@ const CourseCard = ({ course }) => {
         <img 
           src={thumbnailSrc} 
           alt={course?.title || 'Course'} 
+          width={400}
+          height={225}
+          loading="lazy"
+          decoding="async"
           className="course-card-img" 
           onError={() => setImageError(true)}
         />
@@ -48,7 +52,7 @@ const CourseCard = ({ course }) => {
           <div className="course-card-instructor-info">
             <div className="course-card-instructor-avatar">
               {creator.profileImage ? (
-                <img src={getMediaUrl(creator.profileImage)} alt={creator.name} className="h-full w-full rounded-full object-cover" />
+                <img src={getMediaUrl(creator.profileImage)} alt={creator.name} width={28} height={28} loading="lazy" decoding="async" className="h-full w-full rounded-full object-cover" />
               ) : (
                 getInitials(creator.name)
               )}
@@ -68,4 +72,4 @@ const CourseCard = ({ course }) => {
   );
 };
 
-export default CourseCard;
+export default memo(CourseCard);

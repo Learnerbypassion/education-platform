@@ -5,18 +5,15 @@ import { useAuth } from '../hooks/useAuth';
 import Loader from '../components/common/Loader';
 import toast from 'react-hot-toast';
 import { 
-  HiOutlineClock, 
-  HiOutlineBookOpen, 
-  HiOutlineGlobe, 
-  HiOutlineAcademicCap, 
-  HiOutlineArrowRight, 
-  HiOutlineChevronDown,
-  HiOutlineCheck,
-  HiOutlineShieldCheck,
-  HiOutlinePlay,
-  HiOutlinePencil
-} from 'react-icons/hi';
+  ArrowRight as HiOutlineArrowRight, 
+  ChevronDown as HiOutlineChevronDown, 
+  Check as HiOutlineCheck, 
+  ShieldCheck as HiOutlineShieldCheck, 
+  Play as HiOutlinePlay, 
+  Pencil as HiOutlinePencil
+} from 'lucide-react';
 import { getCategoryLabel, getInitials, getCourseThumbnail } from '../utils/helpers';
+import { buildCourseAbout } from '../utils/courseAbout';
 import './CourseDetail.css';
 
 const CourseDetail = () => {
@@ -121,31 +118,9 @@ const CourseDetail = () => {
                 {course.title}
               </h1>
               
-              <p className="course-detail-subtitle text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+              <p className="course-detail-subtitle text-slate-600 dark:text-slate-300 text-base leading-relaxed break-words">
                 {course.shortDescription || (course.description && course.description.slice(0, 180) + '...')}
               </p>
-              
-              {/* Metadata strip */}
-              <div className="course-detail-meta-list">
-                <div className="course-meta-pill">
-                  <HiOutlineClock size={15} className="text-slate-500" />
-                  <span>{course.estimatedDuration || 'Self-paced'}</span>
-                </div>
-                <div className="course-meta-pill">
-                  <HiOutlineGlobe size={15} className="text-slate-500" />
-                  <span className="capitalize">{course.language || 'English'}</span>
-                </div>
-                <div className="course-meta-pill">
-                  <HiOutlineBookOpen size={15} className="text-slate-500" />
-                  <span className="capitalize">{course.structureType?.replace('-', ' ')}</span>
-                </div>
-                {course.enrollmentCount > 0 && (
-                  <div className="course-meta-pill">
-                    <HiOutlineAcademicCap size={15} className="text-slate-500" />
-                    <span>{course.enrollmentCount} Enrolled Students</span>
-                  </div>
-                )}
-              </div>
             </div>
 
             {/* Instructor Card */}
@@ -153,7 +128,7 @@ const CourseDetail = () => {
               <div className="instructor-avatar-wrap">
                 <div className="instructor-avatar-inner">
                   {creator.profileImage ? (
-                    <img src={getImageUrl(creator.profileImage)} alt={creator.name} className="h-full w-full object-cover" />
+                    <img src={getImageUrl(creator.profileImage)} alt={creator.name} width={40} height={40} decoding="async" className="h-full w-full object-cover" />
                   ) : (
                     getInitials(creator.name)
                   )}
@@ -163,44 +138,78 @@ const CourseDetail = () => {
                 <span className="instructor-label">Faculty Author</span>
                 <span className="instructor-name text-slate-900 dark:text-white flex items-center gap-1.5 font-bold">
                   {creator.name || 'Instructor'} 
-                  <HiOutlineShieldCheck className="text-slate-500" title="Verified Creator" size={16} />
+                  <HiOutlineShieldCheck className="text-slate-500 dark:text-slate-400" title="Verified Creator" size={16} />
                 </span>
               </div>
             </div>
 
             {/* About / Description Card */}
-            <div className="detail-content-card">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">About this course</h2>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm whitespace-pre-line">
-                {course.description}
-              </p>
+            {(() => {
+              const about = buildCourseAbout(course);
+              return (
+                <div className="detail-content-card">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">About this course</h2>
+                  <div className="space-y-3">
+                    {about.paragraphs.map((paragraph, idx) => (
+                      <p
+                        key={idx}
+                        className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm whitespace-pre-line break-words"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
 
-              {/* Course Highlights Grid */}
-              <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 grid sm:grid-cols-2 gap-3">
-                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-                  <HiOutlineCheck className="text-slate-900 dark:text-white shrink-0" />
-                  <span>Sequential course syllabus & video modules</span>
+                  {about.learningOutcomes.length > 0 && (
+                    <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                        What you will learn
+                      </h3>
+                      <div className="grid sm:grid-cols-2 gap-2.5">
+                        {about.learningOutcomes.map((outcome, idx) => (
+                          <div key={idx} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300">
+                            <HiOutlineCheck className="text-slate-900 dark:text-white shrink-0 mt-0.5" />
+                            <span>{outcome}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {about.prerequisites.length > 0 && (
+                    <div className="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                        Prerequisites
+                      </h3>
+                      <ul className="list-disc list-inside space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                        {about.prerequisites.map((req, idx) => (
+                          <li key={idx}>{req}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {about.tags.length > 0 && (
+                    <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                      {about.tags.map((tag, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-                  <HiOutlineCheck className="text-slate-900 dark:text-white shrink-0" />
-                  <span>Automated examination & assessment scoring</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-                  <HiOutlineCheck className="text-slate-900 dark:text-white shrink-0" />
-                  <span>Verifiable certificate of completion</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-                  <HiOutlineCheck className="text-slate-900 dark:text-white shrink-0" />
-                  <span>Ongoing access to curriculum resources</span>
-                </div>
-              </div>
-            </div>
+              );
+            })()}
 
             {/* Syllabus Accordion Card */}
             <div className="detail-content-card">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">Curriculum Syllabus</h2>
-                <span className="text-xs font-mono text-slate-500">
+                <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                   {course.modules?.length || 0} Modules
                 </span>
               </div>
@@ -211,18 +220,19 @@ const CourseDetail = () => {
                   return (
                     <div key={mod._id} className={`accordion-module border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden bg-white dark:bg-[#11131c] ${isOpen ? 'active' : ''}`}>
                       <button 
+                        type="button"
                         onClick={() => toggleModule(mod._id)} 
-                        className="p-4 flex justify-between items-center w-full text-left cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors"
+                        className="p-4 flex justify-between items-center w-full text-left cursor-pointer bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
                       >
                         <div>
-                          <span className="text-[10px] font-mono uppercase text-slate-400 block">
+                          <span className="text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400 block">
                             {mod.structureLabel || `Module ${i + 1}`}
                           </span>
                           <h4 className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
                             {mod.title}
                           </h4>
                         </div>
-                        <HiOutlineChevronDown size={16} className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                        <HiOutlineChevronDown size={16} className={`text-slate-500 dark:text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                       </button>
                       
                       {isOpen && (
@@ -262,6 +272,9 @@ const CourseDetail = () => {
                 <img 
                   src={imageError ? getCourseThumbnail({ ...course, thumbnail: null }) : getCourseThumbnail(course)} 
                   alt={course.title} 
+                  width={400}
+                  height={176}
+                  decoding="async"
                   className="w-full h-full object-cover" 
                   onError={() => setImageError(true)}
                 />

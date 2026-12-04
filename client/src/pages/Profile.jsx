@@ -6,10 +6,10 @@ import { loadUser } from '../store/slices/authSlice';
 import toast from 'react-hot-toast';
 import { getInitials, getMediaUrl } from '../utils/helpers';
 import { 
-  HiOutlineUser, 
-  HiOutlineCamera, 
-  HiOutlinePencilAlt
-} from 'react-icons/hi';
+  User as HiOutlineUser, 
+  Camera as HiOutlineCamera, 
+  SquarePen as HiOutlinePencilAlt
+} from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import ImageCropperModal from '../components/common/ImageCropperModal';
 import './Profile.css';

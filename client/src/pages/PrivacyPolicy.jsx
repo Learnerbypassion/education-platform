@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom';
-import {
-  HiOutlineShieldCheck,
-  HiOutlineLockClosed,
-  HiOutlineKey,
-  HiOutlineDatabase,
-  HiOutlineEye,
-  HiOutlineUserGroup,
-  HiOutlineMail,
-  HiOutlineDocumentText,
-  HiOutlineSparkles,
-  HiOutlineCheckCircle,
-  HiOutlineArrowLeft
-} from 'react-icons/hi';
+import { 
+  ShieldCheck as HiOutlineShieldCheck, 
+  Lock as HiOutlineLockClosed, 
+  Key as HiOutlineKey, 
+  Database as HiOutlineDatabase, 
+  Eye as HiOutlineEye, 
+  Users as HiOutlineUserGroup, 
+  Mail as HiOutlineMail, 
+  FileText as HiOutlineDocumentText, 
+  Sparkles as HiOutlineSparkles, 
+  CheckCircle2 as HiOutlineCheckCircle, 
+  ArrowLeft as HiOutlineArrowLeft
+} from 'lucide-react';
 
 const PrivacyPolicy = () => {
   const lastUpdated = "September 3, 2026";

@@ -4,19 +4,19 @@ import { setSidebarOpen } from '../../store/slices/uiSlice';
 import { useAuth } from '../../hooks/useAuth';
 import { logout } from '../../store/slices/authSlice';
 import { 
-  HiOutlineHome, 
-  HiOutlineBookOpen, 
-  HiOutlineClipboardList, 
-  HiOutlineAcademicCap, 
-  HiOutlineCog, 
-  HiOutlineChartBar, 
-  HiOutlinePlus, 
-  HiOutlineX, 
-  HiOutlineUser,
-  HiOutlineLogout,
-  HiOutlineLogin,
-  HiOutlineUserAdd
-} from 'react-icons/hi';
+  Home as HiOutlineHome, 
+  BookOpen as HiOutlineBookOpen, 
+  ClipboardList as HiOutlineClipboardList, 
+  GraduationCap as HiOutlineAcademicCap, 
+  Settings as HiOutlineCog, 
+  BarChart3 as HiOutlineChartBar, 
+  Plus as HiOutlinePlus, 
+  X as HiOutlineX, 
+  User as HiOutlineUser, 
+  LogOut as HiOutlineLogout, 
+  LogIn as HiOutlineLogin, 
+  UserPlus as HiOutlineUserAdd
+} from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import './Sidebar.css';
 

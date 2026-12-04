@@ -36,7 +36,15 @@ export const loadUser = createAsyncThunk('auth/loadUser', async (_, { rejectWith
 });
 
 // Initial state
-const user = JSON.parse(localStorage.getItem('user'));
+let user = null;
+try {
+  const rawUser = localStorage.getItem('user');
+  if (rawUser && rawUser !== 'undefined' && rawUser !== 'null') {
+    user = JSON.parse(rawUser);
+  }
+} catch {
+  localStorage.removeItem('user');
+}
 const token = localStorage.getItem('token');
 
 const authSlice = createSlice({

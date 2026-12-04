@@ -13,6 +13,181 @@
   box-shadow: var(--shadow-xs);
 }
 
+/* Scoped Course Filter Dropdown Color Overrides */
+/* ─── Light Mode (White & Black) ────────────────── */
+.explore-filter-bar .custom-select-trigger {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #000000;
+}
+
+.explore-filter-bar .custom-select-trigger:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #94a3b8;
+  color: #000000;
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+}
+
+.explore-filter-bar .custom-select-trigger.is-open {
+  background: #ffffff;
+  border-color: #94a3b8 !important;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.25), 0 8px 20px -4px rgba(15, 23, 42, 0.1) !important;
+}
+
+.explore-filter-bar .custom-select-label,
+.explore-filter-bar .custom-select-label.placeholder {
+  color: #000000;
+}
+
+.explore-filter-bar .custom-select-icon-left {
+  color: #000000;
+}
+
+.explore-filter-bar .custom-select-chevron,
+.explore-filter-bar .custom-select-trigger:hover .custom-select-chevron,
+.explore-filter-bar .custom-select-chevron.rotate {
+  color: #000000;
+}
+
+.explore-filter-bar .custom-select-dropdown {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(203, 213, 225, 0.4);
+}
+
+.explore-filter-bar .custom-select-search-icon {
+  color: #000000;
+}
+
+.explore-filter-bar .custom-select-search-box input {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.explore-filter-bar .custom-select-search-box input::placeholder {
+  color: #475569;
+}
+
+.explore-filter-bar .custom-select-search-box input:focus {
+  background: #ffffff;
+  border-color: #64748b;
+}
+
+.explore-filter-bar .custom-select-option {
+  color: #000000;
+}
+
+.explore-filter-bar .custom-select-option:hover {
+  background: #f1f5f9;
+  color: #000000;
+}
+
+.explore-filter-bar .custom-select-option.selected,
+.explore-filter-bar .custom-select-option.selected:hover {
+  background: #e2e8f0;
+  color: #000000;
+  font-weight: 700;
+}
+
+.explore-filter-bar .custom-select-check-icon {
+  color: #000000;
+}
+
+.explore-filter-bar .custom-select-no-options {
+  color: #334155;
+}
+
+/* ─── Dark Mode (Obsidian Surface & Crisp White) ── */
+html[data-theme='dark'] .explore-filter-bar .custom-select-trigger {
+  background: #0f1118;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-trigger:hover:not(:disabled) {
+  background: #171a26;
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-trigger.is-open {
+  background: #171a26;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08), 0 8px 24px -4px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-label,
+html[data-theme='dark'] .explore-filter-bar .custom-select-label.placeholder {
+  color: #f8fafc;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-icon-left,
+html[data-theme='dark'] .explore-filter-bar .custom-select-chevron,
+html[data-theme='dark'] .explore-filter-bar .custom-select-trigger:hover .custom-select-chevron,
+html[data-theme='dark'] .explore-filter-bar .custom-select-chevron.rotate {
+  color: #f8fafc;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-dropdown {
+  background: #11131c;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.75), 0 0 1px 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-search-icon {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-search-box input {
+  background: #0f1118;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-search-box input::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-search-box input:focus {
+  background: #171a26;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-option {
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-option.selected,
+html[data-theme='dark'] .explore-filter-bar .custom-select-option.selected:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-check-icon {
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .explore-filter-bar .custom-select-no-options {
+  color: #94a3b8;
+}
+
+/* Scoped Loading Spinner Color Override */
+.course-explore-page .loader-spinner {
+  background: conic-gradient(from 0deg, transparent 0%, #000000 70%, #000000 100%);
+}
+
+html[data-theme='dark'] .course-explore-page .loader-spinner {
+  background: conic-gradient(from 0deg, transparent 0%, #f8fafc 70%, #f8fafc 100%);
+}
+
 html[data-theme='dark'] .explore-filter-bar {
   background: #11131c;
   border-color: rgba(255, 255, 255, 0.08);

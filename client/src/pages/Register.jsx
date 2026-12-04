@@ -4,16 +4,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { register, clearError } from '../store/slices/authSlice';
 import toast from 'react-hot-toast';
 import { 
-  HiOutlineMail, 
-  HiOutlineLockClosed, 
-  HiOutlineUser, 
-  HiOutlineEye, 
-  HiOutlineEyeOff, 
-  HiOutlineExclamation,
-  HiOutlineAcademicCap,
-  HiOutlinePresentationChartBar,
-  HiOutlineArrowRight
-} from 'react-icons/hi';
+  Mail as HiOutlineMail, 
+  Lock as HiOutlineLockClosed, 
+  User as HiOutlineUser, 
+  Eye as HiOutlineEye, 
+  EyeOff as HiOutlineEyeOff, 
+  AlertTriangle as HiOutlineExclamation, 
+  GraduationCap as HiOutlineAcademicCap, 
+  Presentation as HiOutlinePresentationChartBar, 
+  ArrowRight as HiOutlineArrowRight
+} from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaGithub } from 'react-icons/fa';
 

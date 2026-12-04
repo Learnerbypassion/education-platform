@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { HiOutlineChevronDown, HiCheck, HiOutlineSearch } from 'react-icons/hi';
+import { ChevronDown as HiOutlineChevronDown, Check as HiCheck, Search as HiOutlineSearch } from 'lucide-react';
 import './CustomSelect.css';
 
 const CustomSelect = ({

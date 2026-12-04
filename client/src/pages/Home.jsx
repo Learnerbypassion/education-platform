@@ -2,15 +2,22 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import HeroBackground from '../components/background/heroBackground';
 import {
-  HiOutlineArrowRight,
-  HiOutlineChevronDown
-} from 'react-icons/hi';
+  ArrowRight as HiOutlineArrowRight,
+  ChevronDown as HiOutlineChevronDown,
+  BookOpen,
+  Timer,
+  ShieldCheck,
+  UserPlus,
+  ClipboardCheck,
+  Award
+} from 'lucide-react';
 import './Home.css';
 
 // Educational Platform Architecture Pillars (3 Concise Highlights)
 const platformPillars = [
   {
     index: '01',
+    icon: BookOpen,
     title: 'Curriculum & Course Delivery',
     desc: 'Structured modules supporting sequential lesson flows, high-definition video streaming, supplemental reading materials, and real-time curriculum progress tracking.',
     href: '/courses',
@@ -18,6 +25,7 @@ const platformPillars = [
   },
   {
     index: '02',
+    icon: Timer,
     title: 'Timed Assessment & Examination Engine',
     desc: 'Rigorous online evaluations featuring configurable countdown timers, multi-format question pools, automatic instant scoring, and instructor retake governance.',
     href: '/courses',
@@ -25,6 +33,7 @@ const platformPillars = [
   },
   {
     index: '03',
+    icon: ShieldCheck,
     title: 'Public Credential Verification Registry',
     desc: 'Official completion certificates equipped with unique verification IDs that universities, employers, and students can independently authenticate without logging in.',
     href: '/verify',
@@ -36,21 +45,25 @@ const platformPillars = [
 const academicSteps = [
   {
     step: '01',
+    icon: UserPlus,
     title: 'Enrollment',
     desc: 'Browse published courses across technical domains and register for immediate curriculum workspace access.',
   },
   {
     step: '02',
+    icon: BookOpen,
     title: 'Curriculum Study',
     desc: 'Work through structured lessons, follow technical video lectures, and submit coursework assignments for review.',
   },
   {
     step: '03',
+    icon: ClipboardCheck,
     title: 'Timed Assessment',
     desc: 'Complete proctored examinations under strict time limits with automatic scoring and detailed question reviews.',
   },
   {
     step: '04',
+    icon: Award,
     title: 'Verified Credential',
     desc: 'Generate an official completion certificate with a persistent verification ID shareable on professional portfolios.',
   },
@@ -184,10 +197,17 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {platformPillars.map((pillar) => (
+            {platformPillars.map((pillar) => {
+              const PillarIcon = pillar.icon;
+              return (
               <div key={pillar.index} className="pillar-card flex flex-col justify-between">
                 <div className="space-y-3">
-                  <span className="text-xs font-mono font-bold text-slate-400">{pillar.index}</span>
+                  <div className="flex items-center justify-between">
+                    <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white flex items-center justify-center">
+                      <PillarIcon size={18} strokeWidth={1.75} aria-hidden="true" />
+                    </div>
+                    <span className="text-xs font-mono font-bold text-slate-400">{pillar.index}</span>
+                  </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
                     {pillar.title}
                   </h3>
@@ -205,7 +225,8 @@ const Home = () => {
                   </Link>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
         </section>
@@ -223,15 +244,23 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {academicSteps.map((s) => (
-              <div key={s.step} className="workflow-step-card space-y-2">
-                <span className="text-xs font-mono font-bold text-slate-400">Step {s.step}</span>
+            {academicSteps.map((s) => {
+              const StepIcon = s.icon;
+              return (
+              <div key={s.step} className="workflow-step-card space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white flex items-center justify-center">
+                    <StepIcon size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-mono font-bold text-slate-400">Step {s.step}</span>
+                </div>
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">{s.title}</h4>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   {s.desc}
                 </p>
               </div>
-            ))}
+              );
+            })}
           </div>
 
         </section>

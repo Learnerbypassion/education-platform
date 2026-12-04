@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getAssignment, submitAssignment } from '../api/assignmentApi';
 import Loader from '../components/common/Loader';
 import toast from 'react-hot-toast';
-import { HiOutlineDocumentText, HiOutlineUpload, HiOutlineLink } from 'react-icons/hi';
+import { FileText as HiOutlineDocumentText, Upload as HiOutlineUpload, Link2 as HiOutlineLink } from 'lucide-react';
 import './AssignmentView.css';
 
 const AssignmentView = () => {

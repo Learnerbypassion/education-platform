@@ -1,7 +1,7 @@
 import { Outlet, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import BrandLogo from '../components/common/BrandLogo';
-import { HiOutlineAcademicCap } from 'react-icons/hi';
+import { GraduationCap as HiOutlineAcademicCap } from 'lucide-react';
 
 const AuthLayout = () => {
   const { isAuthenticated } = useAuth();
