@@ -142,13 +142,13 @@ html[data-theme='dark'] .home-root .hero-subheading {
 
 @media (min-width: 640px) {
   .hero-card-container {
-    padding: 1.5rem 0;
+    padding: 1.25rem 0 0.75rem;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-card-container {
-    padding: 2rem 0;
+    padding: 1.5rem 0 0.75rem;
   }
 }
 
@@ -221,8 +221,8 @@ html[data-theme='dark'] .hero-btn-secondary:hover {
   --m-prox: 0;
   position: relative;
   width: 100%;
-  max-width: 290px;
-  height: 350px;
+  max-width: 310px;
+  height: 375px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -230,22 +230,22 @@ html[data-theme='dark'] .hero-btn-secondary:hover {
 
 @media (min-width: 480px) {
   .hero-student-wrapper {
-    max-width: 360px;
-    height: 400px;
+    max-width: 380px;
+    height: 430px;
   }
 }
 
 @media (min-width: 640px) {
   .hero-student-wrapper {
-    max-width: 420px;
-    height: 450px;
+    max-width: 450px;
+    height: 490px;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-student-wrapper {
-    height: 480px;
-    max-width: 460px;
+    height: 560px;
+    max-width: 520px;
   }
 }
 
@@ -254,8 +254,8 @@ html[data-theme='dark'] .hero-btn-secondary:hover {
   position: absolute;
   top: 4%;
   right: 0%;
-  width: 250px;
-  height: 300px;
+  width: 270px;
+  height: 325px;
   background: #FBBF24;
   border-radius: 46% 54% 63% 37% / 48% 42% 58% 52%;
   transform: translate3d(calc(var(--mx) * -20px), calc(var(--my) * -16px), 0)
@@ -268,16 +268,24 @@ html[data-theme='dark'] .hero-btn-secondary:hover {
 
 @media (min-width: 480px) {
   .hero-organic-blob {
-    width: 300px;
-    height: 350px;
+    width: 325px;
+    height: 385px;
   }
 }
 
 @media (min-width: 640px) {
   .hero-organic-blob {
-    width: 350px;
-    height: 410px;
+    width: 385px;
+    height: 450px;
     right: -2%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-organic-blob {
+    width: 440px;
+    height: 510px;
+    right: -1%;
   }
 }
 
@@ -352,9 +360,9 @@ html[data-theme='dark'] .hero-organic-blob {
 .hero-student-frame {
   position: relative;
   z-index: 2;
-  width: 220px;
-  height: 300px;
-  border-radius: 110px 110px 24px 24px;
+  width: 245px;
+  height: 335px;
+  border-radius: 122px 122px 26px 26px;
   overflow: hidden;
   box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.18);
   border: 3px solid #FFFFFF;
@@ -362,18 +370,26 @@ html[data-theme='dark'] .hero-organic-blob {
 
 @media (min-width: 480px) {
   .hero-student-frame {
-    width: 260px;
-    height: 350px;
-    border-radius: 130px 130px 28px 28px;
+    width: 295px;
+    height: 400px;
+    border-radius: 148px 148px 30px 30px;
   }
 }
 
 @media (min-width: 640px) {
   .hero-student-frame {
-    width: 320px;
-    height: 425px;
-    border-radius: 160px 160px 36px 36px;
+    width: 355px;
+    height: 470px;
+    border-radius: 178px 178px 36px 36px;
     border-width: 4px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-student-frame {
+    width: 410px;
+    height: 535px;
+    border-radius: 205px 205px 40px 40px;
   }
 }
 

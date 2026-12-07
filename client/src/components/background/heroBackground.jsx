@@ -298,7 +298,7 @@ const HeroBackground = () => {
     >
       <canvas
         ref={canvasRef}
-        className="sticky top-0 block w-full h-screen pointer-events-none"
+        className="fixed inset-0 block w-full h-screen pointer-events-none"
       />
       {/* Soft ambient radial focus that preserves the box grid across the entire page */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,transparent_60%,rgba(255,255,255,0.28)_100%)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,transparent_60%,rgba(9,10,15,0.45)_100%)] pointer-events-none" />

@@ -65,12 +65,13 @@ const ResetPassword = () => {
           <label htmlFor="new-password" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">
             New Password
           </label>
-          <div className="relative">
-            <LockIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <div className="relative flex items-center">
+            <LockIcon size={18} className="pointer-events-none absolute left-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
             <input
               id="new-password"
               type={showPassword ? 'text' : 'password'}
-              className="input-field pl-10 pr-10"
+              style={{ paddingLeft: '2.75rem', paddingRight: '2.75rem' }}
+              className="input-field pl-11 pr-11"
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -80,11 +81,11 @@ const ResetPassword = () => {
             />
             <button
               type="button"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              className="absolute right-3.5 p-1 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-colors cursor-pointer"
               onClick={() => setShowPassword(!showPassword)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
-              {showPassword ? <HiOutlineEyeOff /> : <HiOutlineEye />}
+              {showPassword ? <HiOutlineEyeOff size={18} aria-hidden="true" /> : <HiOutlineEye size={18} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -92,12 +93,13 @@ const ResetPassword = () => {
           <label htmlFor="confirm-password" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">
             Confirm Password
           </label>
-          <div className="relative">
-            <LockIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <div className="relative flex items-center">
+            <LockIcon size={18} className="pointer-events-none absolute left-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
             <input
               id="confirm-password"
               type={showPassword ? 'text' : 'password'}
-              className="input-field pl-10"
+              style={{ paddingLeft: '2.75rem' }}
+              className="input-field pl-11"
               placeholder="••••••••"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
@@ -111,9 +113,15 @@ const ResetPassword = () => {
           {loading ? 'Resetting...' : 'Reset Password'}
         </button>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-600 dark:text-slate-300">
-        Remember your password? <Link to="/login" className="font-semibold text-brand-600">Sign in</Link>
-      </p>
+      <div className="mt-5 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+        <span>Remember your password?</span>
+        <Link
+          to="/login"
+          className="inline-flex items-center justify-center px-3 py-1 text-xs font-semibold rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800/90 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition-all shadow-xs cursor-pointer"
+        >
+          Sign in
+        </Link>
+      </div>
     </div>
   );
 };
